@@ -62,3 +62,4 @@ I haven't been able to solve every day of every year, the following is a list fo
 | 2017 | 23 | 2 |
 | 2018 | 15 | 1 & 2 |
 | 2018 | 16 | 2 |
+| 2018 | 17 | 1 & 2 |
