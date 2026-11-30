@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D14;
 
+#[solution(2017, 14)]
 impl Solve for D14 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         let mut ones = 0;
         for i in 0..128 {
@@ -17,10 +19,10 @@ impl Solve for D14 {
             }
         }
 
-        return ones.to_string();
+        return Ok(ones.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         let mut map: HashMap<(i32, i32), i32> = HashMap::new();
         let mut to_visit: HashSet<(i32, i32)> = HashSet::new();
@@ -35,13 +37,13 @@ impl Solve for D14 {
         }
 
         let mut groups = 0;
-        while to_visit.len() > 0 {
-            let (x, y) = to_visit.iter().nth(0).unwrap().clone();
+        while !to_visit.is_empty() {
+            let (x, y) = *to_visit.iter().nth(0).unwrap();
             walk(&mut map, &mut to_visit, x, y);
             groups += 1;
         }
 
-        return groups.to_string();
+        return Ok(groups.to_string());
     }
 }
 
@@ -101,7 +103,7 @@ fn knot_hash(input: String) -> String {
             answer.push(xor);
             xor = *num as u8;
         } else {
-            xor = xor ^ *num as u8
+            xor ^= *num as u8
         }
     }
     answer.push(xor);

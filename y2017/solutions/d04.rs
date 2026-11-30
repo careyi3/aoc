@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::HashSet;
 
 use itertools::Itertools;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D04;
 
+#[solution(2017, 4)]
 impl Solve for D04 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut valid = 0;
@@ -24,10 +26,10 @@ impl Solve for D04 {
             }
         }
 
-        return valid.to_string();
+        return Ok(valid.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut valid = 0;
@@ -45,11 +47,11 @@ impl Solve for D04 {
             }
         }
 
-        return valid.to_string();
+        return Ok(valid.to_string());
     }
 }
 
-fn sorted(input: &String) -> String {
+fn sorted(input: &str) -> String {
     let mut chars = input.chars().sorted();
     return chars.join("").to_string();
 }

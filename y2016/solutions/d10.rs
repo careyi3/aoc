@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D10;
 
+#[solution(2016, 10)]
 impl Solve for D10 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut bots: HashMap<i32, Vec<i32>> = HashMap::new();
@@ -14,7 +16,7 @@ impl Solve for D10 {
 
         for input in inputs {
             let words: Vec<String> = input.split(" ").map(|s| s.to_string()).collect();
-            if words[0] == "value".to_string() {
+            if words[0] == "value" {
                 let val: i32 = words[1].parse().unwrap();
                 let bot: i32 = words[5].parse().unwrap();
                 bots.entry(bot)
@@ -35,12 +37,10 @@ impl Solve for D10 {
         let high_test = 61;
         let mut answer = 0;
 
-        while rules.len() > 0 {
+        while !rules.is_empty() {
             let mut new_rules = vec![];
             for (bot, low_target, low_target_id, high_target, high_target_id) in rules {
-                if !bots.contains_key(&bot) {
-                    bots.insert(bot, vec![]);
-                }
+                bots.entry(bot).or_default();
                 let mut values = bots[&bot].clone();
                 if values.len() == 2 {
                     values.sort();
@@ -51,7 +51,7 @@ impl Solve for D10 {
                         answer = bot;
                     }
 
-                    if *low_target == "bot".to_string() {
+                    if low_target == "bot" {
                         bots.entry(low_target_id)
                             .and_modify(|s| s.push(low))
                             .or_insert(vec![low]);
@@ -62,7 +62,7 @@ impl Solve for D10 {
                             .or_insert(vec![low]);
                     }
 
-                    if *high_target == "bot".to_string() {
+                    if high_target == "bot" {
                         bots.entry(high_target_id)
                             .and_modify(|s| s.push(high))
                             .or_insert(vec![high]);
@@ -82,10 +82,10 @@ impl Solve for D10 {
             rules = new_rules;
         }
 
-        return answer.to_string();
+        return Ok(answer.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut bots: HashMap<i32, Vec<i32>> = HashMap::new();
@@ -94,7 +94,7 @@ impl Solve for D10 {
 
         for input in inputs {
             let words: Vec<String> = input.split(" ").map(|s| s.to_string()).collect();
-            if words[0] == "value".to_string() {
+            if words[0] == "value" {
                 let val: i32 = words[1].parse().unwrap();
                 let bot: i32 = words[5].parse().unwrap();
                 bots.entry(bot)
@@ -111,19 +111,17 @@ impl Solve for D10 {
             }
         }
 
-        while rules.len() > 0 {
+        while !rules.is_empty() {
             let mut new_rules = vec![];
             for (bot, low_target, low_target_id, high_target, high_target_id) in rules {
-                if !bots.contains_key(&bot) {
-                    bots.insert(bot, vec![]);
-                }
+                bots.entry(bot).or_default();
                 let mut values = bots[&bot].clone();
                 if values.len() == 2 {
                     values.sort();
                     let low = values[0];
                     let high = values[1];
 
-                    if *low_target == "bot".to_string() {
+                    if low_target == "bot" {
                         bots.entry(low_target_id)
                             .and_modify(|s| s.push(low))
                             .or_insert(vec![low]);
@@ -134,7 +132,7 @@ impl Solve for D10 {
                             .or_insert(vec![low]);
                     }
 
-                    if *high_target == "bot".to_string() {
+                    if high_target == "bot" {
                         bots.entry(high_target_id)
                             .and_modify(|s| s.push(high))
                             .or_insert(vec![high]);
@@ -154,6 +152,6 @@ impl Solve for D10 {
             rules = new_rules;
         }
 
-        return (outputs[&0][0] * outputs[&1][0] * outputs[&2][0]).to_string();
+        return Ok((outputs[&0][0] * outputs[&1][0] * outputs[&2][0]).to_string());
     }
 }

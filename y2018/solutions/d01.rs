@@ -1,19 +1,21 @@
+use anyhow::Result;
 use std::collections::HashSet;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D01;
 
+#[solution(2018, 1)]
 impl Solve for D01 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let ans: i32 = inputs.iter().map(|x| x.parse::<i32>().unwrap()).sum();
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut freqs: HashSet<i32> = HashSet::new();
@@ -28,6 +30,6 @@ impl Solve for D01 {
             }
         }
 
-        return freq.to_string();
+        return Ok(freq.to_string());
     }
 }

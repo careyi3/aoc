@@ -1,11 +1,13 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 use md5::compute;
 
 pub struct D05;
 
+#[solution(2016, 5)]
 impl Solve for D05 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let secret = input.first().unwrap();
 
@@ -25,10 +27,10 @@ impl Solve for D05 {
             i += 1;
         }
 
-        return digits.iter().collect();
+        return Ok(digits.iter().collect());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let secret = input.first().unwrap();
 
@@ -64,6 +66,6 @@ impl Solve for D05 {
             i += 1;
         }
 
-        return digits.iter().collect();
+        return Ok(digits.iter().collect());
     }
 }

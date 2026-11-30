@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 use itertools::Itertools;
 
 pub struct D21;
 
+#[solution(2015, 21)]
 impl Solve for D21 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let weapons: HashMap<String, (i32, i32, i32)> = HashMap::from([
             ("Dagger".to_string(), (8, 4, 0)),
             ("Shortsword".to_string(), (10, 5, 0)),
@@ -72,17 +74,16 @@ impl Solve for D21 {
         let mut cost = 1000;
         for loadout in loadouts {
             let player = (100, loadout.1, loadout.2);
-            if fight(player, boss) {
-                if loadout.0 < cost {
+            if fight(player, boss)
+                && loadout.0 < cost {
                     cost = loadout.0;
                 }
-            }
         }
 
-        return cost.to_string();
+        return Ok(cost.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let weapons: HashMap<String, (i32, i32, i32)> = HashMap::from([
             ("Dagger".to_string(), (8, 4, 0)),
             ("Shortsword".to_string(), (10, 5, 0)),
@@ -148,14 +149,13 @@ impl Solve for D21 {
         let mut cost = 0;
         for loadout in loadouts {
             let player = (100, loadout.1, loadout.2);
-            if !fight(player, boss) {
-                if loadout.0 > cost {
+            if !fight(player, boss)
+                && loadout.0 > cost {
                     cost = loadout.0;
                 }
-            }
         }
 
-        return cost.to_string();
+        return Ok(cost.to_string());
     }
 }
 
@@ -180,9 +180,5 @@ fn fight(player: (i32, i32, i32), boss: (i32, i32, i32)) -> bool {
 
         player_turn = !player_turn;
     }
-    if boss_hp <= 0 {
-        return true;
-    } else {
-        return false;
-    }
+    return boss_hp <= 0
 }

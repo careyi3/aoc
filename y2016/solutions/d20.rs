@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D20;
 
+#[solution(2016, 20)]
 impl Solve for D20 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut ranges: Vec<(i64, i64)> = vec![];
@@ -14,7 +16,7 @@ impl Solve for D20 {
                 .collect();
             ranges.push((vals[0], vals[1]));
         }
-        ranges.sort_by(|x, y| x.0.cmp(&y.0));
+        ranges.sort_by_key(|x| x.0);
 
         let mut new_ranges: Vec<(i64, i64)> = vec![];
         let mut low = 0;
@@ -31,10 +33,10 @@ impl Solve for D20 {
             }
         }
 
-        return (new_ranges[0].1 + 1).to_string();
+        return Ok((new_ranges[0].1 + 1).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut ranges: Vec<(i64, i64)> = vec![];
@@ -45,7 +47,7 @@ impl Solve for D20 {
                 .collect();
             ranges.push((vals[0], vals[1]));
         }
-        ranges.sort_by(|x, y| x.0.cmp(&y.0));
+        ranges.sort_by_key(|x| x.0);
 
         let mut new_ranges: Vec<(i64, i64)> = vec![];
         let mut low = 0;
@@ -70,6 +72,6 @@ impl Solve for D20 {
             sum += diff;
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 }

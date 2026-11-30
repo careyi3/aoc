@@ -1,17 +1,18 @@
 use anyhow::Result;
 use itertools::Itertools;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D03;
 
-impl SolveResult for D03 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 3)]
+impl Solve for D03 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         return solve(input, 2);
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         return solve(input, 12);
@@ -25,7 +26,7 @@ fn solve(input: Vec<String>, num_batteries: usize) -> Result<String> {
         let mut nums: Vec<u32> = vec![];
         for (idx, num) in line.chars().map(|x| x.to_digit(10).unwrap()).enumerate() {
             loop {
-                if nums.len() == 0 {
+                if nums.is_empty() {
                     nums.push(num);
                     break;
                 }

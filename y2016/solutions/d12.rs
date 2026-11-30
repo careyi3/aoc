@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D12;
 
+#[solution(2016, 12)]
 impl Solve for D12 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let (mut registers, commands) = setup(0);
@@ -32,10 +34,10 @@ impl Solve for D12 {
             );
         }
 
-        return registers[&"a".to_string()].to_string();
+        return Ok(registers[&"a".to_string()].to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let (mut registers, commands) = setup(1);
@@ -62,15 +64,17 @@ impl Solve for D12 {
             );
         }
 
-        return registers[&"a".to_string()].to_string();
+        return Ok(registers[&"a".to_string()].to_string());
     }
 }
+
+type Command = fn(i32, &mut HashMap<String, i32>, String, String) -> i32;
 
 fn setup(
     c: i32,
 ) -> (
     HashMap<String, i32>,
-    HashMap<String, fn(i32, &mut HashMap<String, i32>, String, String) -> i32>,
+    HashMap<String, Command>,
 ) {
     let registers: HashMap<String, i32> = HashMap::from([
         ("a".to_string(), 0),
@@ -110,23 +114,23 @@ fn setup(
         return id + 1;
     };
 
-    let commands: HashMap<String, fn(i32, &mut HashMap<String, i32>, String, String) -> i32> =
+    let commands: HashMap<String, Command> =
         HashMap::from([
             (
                 "cpy".to_string(),
-                cpy as fn(i32, &mut HashMap<String, i32>, String, String) -> i32,
+                cpy as Command,
             ),
             (
                 "inc".to_string(),
-                inc as fn(i32, &mut HashMap<String, i32>, String, String) -> i32,
+                inc as Command,
             ),
             (
                 "dec".to_string(),
-                dec as fn(i32, &mut HashMap<String, i32>, String, String) -> i32,
+                dec as Command,
             ),
             (
                 "jnz".to_string(),
-                jnz as fn(i32, &mut HashMap<String, i32>, String, String) -> i32,
+                jnz as Command,
             ),
         ]);
     return (registers, commands);

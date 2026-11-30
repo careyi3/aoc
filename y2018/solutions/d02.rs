@@ -1,13 +1,15 @@
+use anyhow::Result;
 use itertools::Itertools;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 use edit_distance::edit_distance;
 
 pub struct D02;
 
+#[solution(2018, 2)]
 impl Solve for D02 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut twos = 0;
@@ -18,7 +20,7 @@ impl Solve for D02 {
                 counts.entry(c).and_modify(|x| *x += 1).or_insert(1);
             }
 
-            let vals: Vec<i32> = counts.values().into_iter().map(|x| *x).collect();
+            let vals: Vec<i32> = counts.values().copied().collect();
 
             for val in vals.into_iter().unique() {
                 if val == 2 {
@@ -30,10 +32,10 @@ impl Solve for D02 {
             }
         }
 
-        return (twos * threes).to_string();
+        return Ok((twos * threes).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut ans: String = "".to_string();
@@ -55,6 +57,6 @@ impl Solve for D02 {
             }
         }
 
-        return ans;
+        return Ok(ans);
     }
 }

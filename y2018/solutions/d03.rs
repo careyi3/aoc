@@ -1,11 +1,13 @@
+use anyhow::Result;
 use fancy_regex::Regex;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D03;
 
+#[solution(2018, 3)]
 impl Solve for D03 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut coords: HashMap<(i32, i32), i32> = HashMap::new();
@@ -18,20 +20,19 @@ impl Solve for D03 {
             }
         }
 
-        return coords
+        return Ok(coords
             .values()
-            .filter(|x| **x > 1)
-            .map(|a| *a)
+            .filter(|x| **x > 1).copied()
             .count()
-            .to_string();
+            .to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut coords: HashMap<(i32, i32), i32> = HashMap::new();
         for line in &inputs {
-            let (_, left, top, width, height) = parse_line(&line);
+            let (_, left, top, width, height) = parse_line(line);
             for x in left..left + width {
                 for y in top..top + height {
                     coords.entry((x, y)).and_modify(|x| *x += 1).or_insert(1);
@@ -41,7 +42,7 @@ impl Solve for D03 {
 
         let mut ans: i32 = 0;
         for line in &inputs {
-            let (id, left, top, width, height) = parse_line(&line);
+            let (id, left, top, width, height) = parse_line(line);
             let mut sum = 0;
             for x in left..left + width {
                 for y in top..top + height {
@@ -54,7 +55,7 @@ impl Solve for D03 {
             }
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }
 

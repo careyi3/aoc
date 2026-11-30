@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D03;
 
+#[solution(2017, 3)]
 impl Solve for D03 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let limit: i32 = input.first().unwrap().parse().unwrap();
         let containing_square;
@@ -27,10 +29,10 @@ impl Solve for D03 {
 
         let diff = containing_square - limit;
 
-        return (coord_root + coord_root - diff - 1).to_string();
+        return Ok((coord_root + coord_root - diff - 1).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let limit: i32 = input.first().unwrap().parse().unwrap();
 
@@ -74,7 +76,7 @@ impl Solve for D03 {
             i += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }
 
@@ -100,10 +102,7 @@ fn adjacent_sum(map: &mut HashMap<(i32, i32), i32>, x: i32, y: i32) -> i32 {
     ];
     let mut sum = 0;
     for dir in dirs {
-        match map.get(&(x + dir.0, y + dir.1)) {
-            Some(a) => sum += a,
-            None => {}
-        }
+        if let Some(a) = map.get(&(x + dir.0, y + dir.1)) { sum += a }
     }
     return sum;
 }

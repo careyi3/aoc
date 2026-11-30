@@ -1,13 +1,16 @@
 use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 use utils::{
-    annimations::save_annimation_data, annimations::Frame, file_reader, harness::SolveResult,
+    animations::{self, Grid, Recorder},
+    file_reader,
+    harness::{solution, Solve},
 };
 
 pub struct D07;
 
-impl SolveResult for D07 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 7)]
+impl Solve for D07 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
         let mut start = (0, 0);
@@ -20,24 +23,35 @@ impl SolveResult for D07 {
             }
         }
 
+        let mut rec = Recorder::new("2025 Day 7");
+        rec.frame_delay(200.0);
+        let grid = rec.grid("manifold", input[0].len(), input.len());
+        rec.state(grid, "splitter", "#00ff00")
+            .state(grid, "beam", "#ffff00");
+        rec.set_all(
+            grid,
+            map.iter().filter(|(_, c)| **c == '^').map(|(p, _)| *p),
+            "splitter",
+        );
+
         let mut splits: HashSet<(i32, i32)> = HashSet::new();
         let mut visited: Vec<(i32, i32)> = vec![];
-        let mut frames: Vec<Frame> = vec![];
         walk(
             &map,
             start.0,
             start.1,
             &mut splits,
             &mut visited,
-            &mut frames,
+            &mut rec,
+            grid,
         );
 
-        save_annimation_data("2025_day_7".to_string(), 16, 16, frames, 200.00);
+        animations::save(rec, "2025_day_7");
 
         return Ok(splits.len().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
         let mut start = (0, 0);
@@ -63,19 +77,23 @@ fn walk(
     y: i32,
     splits: &mut HashSet<(i32, i32)>,
     visited: &mut Vec<(i32, i32)>,
-    frames: &mut Vec<Frame>,
+    rec: &mut Recorder,
+    grid: Grid,
 ) {
     if !map.contains_key(&(x, y)) || splits.contains(&(x, y)) || visited.contains(&(x, y)) {
         return;
     }
     visited.push((x, y));
-    frames.push(generate_frame(map, visited));
+    rec.set(grid, (x, y), "beam");
+    rec.marker(grid, "head", (x, y));
+    rec.var("splits", splits.len());
+    rec.frame(format!("Iteration: {}", visited.len()));
     if map[&(x, y)] != '^' {
-        walk(map, x, y + 1, splits, visited, frames);
+        walk(map, x, y + 1, splits, visited, rec, grid);
     } else {
         splits.insert((x, y));
-        walk(map, x - 1, y + 1, splits, visited, frames);
-        walk(map, x + 1, y + 1, splits, visited, frames);
+        walk(map, x - 1, y + 1, splits, visited, rec, grid);
+        walk(map, x + 1, y + 1, splits, visited, rec, grid);
     }
 }
 
@@ -100,39 +118,4 @@ fn walk_quantum(
     }
     cache.insert((x, y), count);
     return count;
-}
-
-fn generate_frame(map: &HashMap<(i32, i32), char>, visited: &Vec<(i32, i32)>) -> Frame {
-    let mut grid: Vec<Vec<u8>> = vec![];
-    for y in 0..16 {
-        let mut line = vec![];
-        for x in 0..16 {
-            if map.contains_key(&(x, y)) {
-                match *map.get(&(x, y)).unwrap() {
-                    '.' => {
-                        line.push(0);
-                    }
-                    '^' => {
-                        line.push(2);
-                    }
-                    _ => {}
-                }
-            } else {
-                line.push(0);
-            }
-        }
-        grid.push(line);
-    }
-
-    let highlighted = visited
-        .iter()
-        .map(|(x, y)| (*x as usize, *y as usize))
-        .collect();
-
-    return Frame {
-        step: visited.len(),
-        message: format!("Iteration: {}", visited.len()),
-        grid,
-        highlighted,
-    };
 }

@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D07;
 
+#[solution(2016, 7)]
 impl Solve for D07 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut count = 0;
@@ -26,10 +28,10 @@ impl Solve for D07 {
             }
         }
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut count = 0;
@@ -57,11 +59,11 @@ impl Solve for D07 {
             }
         }
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 }
 
-fn has_repeat_pattern(word: &String) -> bool {
+fn has_repeat_pattern(word: &str) -> bool {
     let mut buffer = vec![];
     for letter in word.chars() {
         if buffer.len() == 3 {
@@ -78,7 +80,7 @@ fn has_repeat_pattern(word: &String) -> bool {
     return false;
 }
 
-fn fetch_pattern(word: &String) -> Vec<String> {
+fn fetch_pattern(word: &str) -> Vec<String> {
     let mut patterns = vec![];
     let mut buffer = vec![];
     for letter in word.chars() {

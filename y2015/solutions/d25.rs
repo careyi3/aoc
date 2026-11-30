@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D25;
 
+#[solution(2015, 25)]
 impl Solve for D25 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let line = input.first().unwrap();
         let nums: Vec<i64> = line.split(',').map(|x| x.parse().unwrap()).collect();
@@ -22,10 +24,10 @@ impl Solve for D25 {
             i += 1;
         }
 
-        return value.to_string();
+        return Ok(value.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let line = input.first().unwrap();
         let nums: Vec<i64> = line.split(',').map(|x| x.parse().unwrap()).collect();
@@ -44,6 +46,6 @@ impl Solve for D25 {
             i += 1;
         }
 
-        return value.to_string();
+        return Ok(value.to_string());
     }
 }

@@ -4,11 +4,18 @@ Welcome to my AOC solutions and CLI written in Rust!
 
 ## Build & Run
 
-You can compile this code using `cargo build --release` (`--release` is recommended for performance for some of the solutions). This will build the CLI executable.
+Commands are wrapped with [just](https://github.com/casey/just). Run `just` to list them all.
 
-You can also build a run the code using the built in `run` script found at `./script/run`.
-
-This is just a wrapper around `cargo run --release <args>`.
+| Command | Description |
+| --- | --- |
+| `just run {year} {day} {part} [input]` | Build in release mode and run a solution (`input` defaults to `input`) |
+| `just sample {year} {day} {part}` | Same as `run`, against the `sample` input |
+| `just new {year} {day}` | Scaffold a solution file and input files for a day. If the year doesn't exist yet, its crate is created and wired in too |
+| `just view [name]` | Open an animation from `./animations` in [celluloid](https://github.com/careyi3/celluloid) (or browse the folder) |
+| `just build` / `check` / `fmt` | The usual cargo commands |
+| `just clippy` | Lint the workspace, failing on any warning |
+| `just audit` | Check dependencies against the RustSec advisory database |
+| `just ci` | Run everything CI runs: rustfmt check, clippy and audit |
 
 ### Inputs
 
@@ -21,7 +28,7 @@ While running the CLI the user is required to enter four params as follows `{yea
 | `{part}` | number, either `1` or `2` |
 | `{input}` | a string that must match a file name in the solutions input directory (usually `input` or `sample` for me) |
 
-so, `./script/run 2015 01 1 input` will execute the part 1 of the solution for year 2015 day 1 with the puzzle input being pulled from the file named `input` in the corrisponding inputs directory.
+so, `just run 2015 01 1 input` will execute the part 1 of the solution for year 2015 day 1 with the puzzle input being pulled from the file named `input` in the corrisponding inputs directory.
 
 _Note: Because of the requirement that inputs be kept secret from the creator of AOC, I have not provided my inputs or answers in this repo (you should also do the same!). As such, there is a directory missing from this repo that the code assumes exists. It should be a directory called `inputs` at the root of this repo. It's layout is shown below._
 

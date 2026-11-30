@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::{collections::HashMap, vec};
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D23;
 
+#[solution(2015, 23)]
 impl Solve for D23 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut program: Vec<(String, String, i32)> = vec![];
@@ -29,15 +31,15 @@ impl Solve for D23 {
             let func = commands[&instruction.0];
             idx = func(
                 idx,
-                &mut registers.get_mut(&instruction.1).unwrap(),
+                registers.get_mut(&instruction.1).unwrap(),
                 instruction.2,
             );
         }
 
-        return registers["b"].to_string();
+        return Ok(registers["b"].to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut program: Vec<(String, String, i32)> = vec![];
@@ -62,22 +64,24 @@ impl Solve for D23 {
             let func = commands[&instruction.0];
             idx = func(
                 idx,
-                &mut registers.get_mut(&instruction.1).unwrap(),
+                registers.get_mut(&instruction.1).unwrap(),
                 instruction.2,
             );
         }
 
-        return registers["b"].to_string();
+        return Ok(registers["b"].to_string());
     }
 }
 
-fn setup() -> HashMap<String, for<'a> fn(usize, &'a mut i32, i32) -> usize> {
+type Instruction = for<'a> fn(usize, &'a mut i32, i32) -> usize;
+
+fn setup() -> HashMap<String, Instruction> {
     let hlf = |idx: usize, reg: &mut i32, _val: i32| -> usize {
-        *reg = *reg / 2;
+        *reg /= 2;
         return idx + 1;
     };
     let tpl = |idx: usize, reg: &mut i32, _val: i32| -> usize {
-        *reg = *reg * 3;
+        *reg *= 3;
         return idx + 1;
     };
     let inc = |idx: usize, reg: &mut i32, _val: i32| -> usize {

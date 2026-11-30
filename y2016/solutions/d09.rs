@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
 use fancy_regex::Regex;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D09;
 
+#[solution(2016, 9)]
 impl Solve for D09 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let markers = get_markers(&input[0]);
@@ -28,19 +30,19 @@ impl Solve for D09 {
             }
         }
 
-        return output.to_string();
+        return Ok(output.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let output = decompress(&input[0]);
 
-        return output.to_string();
+        return Ok(output.to_string());
     }
 }
 
-fn get_markers(input: &String) -> HashMap<usize, (usize, usize, usize)> {
+fn get_markers(input: &str) -> HashMap<usize, (usize, usize, usize)> {
     let rg = Regex::new(r"(\((\d+)x(\d+)\))").unwrap();
     let mut markers: HashMap<usize, (usize, usize, usize)> = HashMap::new();
 
@@ -56,7 +58,7 @@ fn get_markers(input: &String) -> HashMap<usize, (usize, usize, usize)> {
     return markers;
 }
 
-fn decompress(input: &String) -> usize {
+fn decompress(input: &str) -> usize {
     let markers = get_markers(input);
 
     let mut output = 0;
@@ -67,7 +69,7 @@ fn decompress(input: &String) -> usize {
         if markers.contains_key(&i) {
             let (end, length, n) = markers[&i];
 
-            let inner = decompress(&input[end..end + length].to_string());
+            let inner = decompress(&input[end..end + length]);
 
             output += n * inner;
 

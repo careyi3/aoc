@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D17;
 
+#[solution(2017, 17)]
 impl Solve for D17 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let loop_count: usize = input.first().unwrap().parse().unwrap();
         let mut spin_lock: Vec<usize> = vec![0];
@@ -17,10 +19,10 @@ impl Solve for D17 {
             spin_lock.insert(position, i);
         }
 
-        return spin_lock[position + 1].to_string();
+        return Ok(spin_lock[position + 1].to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let loop_count: usize = input.first().unwrap().parse().unwrap();
         let mut position: usize = 0;
@@ -35,6 +37,6 @@ impl Solve for D17 {
             length += 1;
         }
 
-        return zero_position.to_string();
+        return Ok(zero_position.to_string());
     }
 }

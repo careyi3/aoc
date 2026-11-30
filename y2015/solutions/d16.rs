@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D16;
 
+#[solution(2015, 16)]
 impl Solve for D16 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let properties: HashMap<String, i32> = HashMap::from([
@@ -28,19 +30,18 @@ impl Solve for D16 {
                 let key = &values[0];
                 let val: i32 = values[1].parse().unwrap();
 
-                if properties.contains_key(key) {
-                    if properties[key] != val {
+                if properties.contains_key(key)
+                    && properties[key] != val {
                         continue 'aunts;
                     }
-                }
             }
             aunts.push(i as i32);
         }
 
-        return (aunts[0] + 1).to_string();
+        return Ok((aunts[0] + 1).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let properties: HashMap<String, i32> = HashMap::from([
@@ -81,6 +82,6 @@ impl Solve for D16 {
             aunts.push(i as i32);
         }
 
-        return (aunts[0] + 1).to_string();
+        return Ok((aunts[0] + 1).to_string());
     }
 }

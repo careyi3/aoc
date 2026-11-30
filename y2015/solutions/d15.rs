@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D15;
 
+#[solution(2015, 15)]
 impl Solve for D15 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut ingredients: HashMap<String, HashMap<String, i32>> = HashMap::new();
@@ -42,10 +44,10 @@ impl Solve for D15 {
             }
         }
 
-        return score.to_string();
+        return Ok(score.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut ingredients: HashMap<String, HashMap<String, i32>> = HashMap::new();
@@ -82,7 +84,7 @@ impl Solve for D15 {
             }
         }
 
-        return score.to_string();
+        return Ok(score.to_string());
     }
 }
 

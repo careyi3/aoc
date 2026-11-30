@@ -1,18 +1,18 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D05;
 
+#[solution(2017, 5)]
 impl Solve for D05 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
-        let mut idx = 0;
         let mut instructions: HashMap<i32, i32> = HashMap::new();
-        for input in inputs {
+        for (idx, input) in (0..).zip(inputs) {
             let value: i32 = input.parse().unwrap();
             instructions.insert(idx, value);
-            idx += 1;
         }
 
         let mut ins = 0;
@@ -27,17 +27,15 @@ impl Solve for D05 {
             steps += 1;
         }
 
-        return steps.to_string();
+        return Ok(steps.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
-        let mut idx = 0;
         let mut instructions: HashMap<i32, i32> = HashMap::new();
-        for input in inputs {
+        for (idx, input) in (0..).zip(inputs) {
             let value: i32 = input.parse().unwrap();
             instructions.insert(idx, value);
-            idx += 1;
         }
 
         let mut ins = 0;
@@ -56,6 +54,6 @@ impl Solve for D05 {
             steps += 1;
         }
 
-        return steps.to_string();
+        return Ok(steps.to_string());
     }
 }

@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D08;
 
+#[solution(2016, 8)]
 impl Solve for D08 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         const WIDTH: usize = 50;
         const HEIGHT: usize = 6;
@@ -11,11 +13,11 @@ impl Solve for D08 {
 
         for input in inputs {
             let parts: Vec<String> = input.split(' ').map(|x| x.to_string()).collect();
-            if parts[0] == "rect".to_string() {
+            if parts[0] == "rect" {
                 let ab: Vec<usize> = parts[1].split('x').map(|x| x.parse().unwrap()).collect();
                 fill(ab[0], ab[1], &mut screen);
             } else {
-                if parts[1] == "column".to_string() {
+                if parts[1] == "column" {
                     let x: usize = parts[2]
                         .split('=')
                         .map(|x| x.to_string())
@@ -46,10 +48,10 @@ impl Solve for D08 {
             }
         }
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         const WIDTH: usize = 50;
         const HEIGHT: usize = 6;
@@ -57,11 +59,11 @@ impl Solve for D08 {
 
         for input in inputs {
             let parts: Vec<String> = input.split(' ').map(|x| x.to_string()).collect();
-            if parts[0] == "rect".to_string() {
+            if parts[0] == "rect" {
                 let ab: Vec<usize> = parts[1].split('x').map(|x| x.parse().unwrap()).collect();
                 fill(ab[0], ab[1], &mut screen);
             } else {
-                if parts[1] == "column".to_string() {
+                if parts[1] == "column" {
                     let x: usize = parts[2]
                         .split('=')
                         .map(|x| x.to_string())
@@ -85,7 +87,7 @@ impl Solve for D08 {
 
         print(screen);
 
-        return "".to_string();
+        return Ok("".to_string());
     }
 }
 
@@ -105,9 +107,9 @@ fn rotate_column(x: usize, n: usize, screen: &mut [[char; 50]; 6]) {
 }
 
 fn fill(a: usize, b: usize, screen: &mut [[char; 50]; 6]) {
-    for x in 0..a {
-        for y in 0..b {
-            screen[y][x] = '#';
+    for row in screen.iter_mut().take(b) {
+        for cell in row.iter_mut().take(a) {
+            *cell = '#';
         }
     }
 }
@@ -117,6 +119,6 @@ fn print(screen: [[char; 50]; 6]) {
         for c in line {
             print!("{}", c);
         }
-        println!("");
+        println!();
     }
 }

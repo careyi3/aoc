@@ -1,0 +1,21 @@
+[package]
+name = "y2026"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ian Carey"]
+description = "Advent of Code 2026"
+
+[lib]
+name = "y2026"
+path = "lib.rs"
+
+[dependencies]
+utils = { path = "../utils" }
+anyhow = "1"
+automod = "1.0"
+itertools = "0.14.0"
+rand = "0.8"
+good_lp = { version = "1.7", features = ["highs"], default-features = false }
+
+[lints]
+workspace = true

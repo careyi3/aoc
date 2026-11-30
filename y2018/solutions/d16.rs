@@ -1,14 +1,15 @@
 use std::collections::HashMap;
 
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 use crate::helpers::computer::Computer;
 
 pub struct D16;
 
-impl SolveResult for D16 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2018, 16)]
+impl Solve for D16 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut samples: HashMap<i32, i32> = HashMap::new();
@@ -49,7 +50,7 @@ impl SolveResult for D16 {
         return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut op_map: HashMap<i32, String> = HashMap::new();
@@ -72,11 +73,10 @@ impl SolveResult for D16 {
                 for op_name in Computer::op_names() {
                     let mut c = Computer::with_registers(&before);
                     c.execute(op_name, inputs[1], inputs[2], inputs[3]);
-                    if c.registers() == after.as_slice() {
-                        if !op_map.contains_key(&inputs[0]) {
+                    if c.registers() == after.as_slice()
+                        && !op_map.contains_key(&inputs[0]) {
                             matches.push((op_name.to_string(), inputs[0]));
                         }
-                    }
                 }
                 if matches.len() == 1 {
                     let (val, key) = &matches[0];

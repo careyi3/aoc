@@ -1,11 +1,13 @@
+use anyhow::Result;
 use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D13;
 
+#[solution(2015, 13)]
 impl Solve for D13 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut lookup: HashMap<(String, String), i32> = HashMap::new();
         let mut people: HashSet<String> = HashSet::new();
@@ -18,7 +20,7 @@ impl Solve for D13 {
             people.insert(b.clone());
             let op = words[2];
             let amount: i32 = words[3].parse().unwrap();
-            let mut pairing = vec![a, b];
+            let mut pairing = [a, b];
             pairing.sort();
             let key = (pairing[0].clone(), pairing[1].clone());
 
@@ -56,10 +58,10 @@ impl Solve for D13 {
             // println!("{}:{}", persons.join(","), sum);
         }
 
-        return highest.to_string();
+        return Ok(highest.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut lookup: HashMap<(String, String), i32> = HashMap::new();
         let mut people: HashSet<String> = HashSet::new();
@@ -72,7 +74,7 @@ impl Solve for D13 {
             people.insert(b.clone());
             let op = words[2];
             let amount: i32 = words[3].parse().unwrap();
-            let mut pairing = vec![a, b];
+            let mut pairing = [a, b];
             pairing.sort();
             let key = (pairing[0].clone(), pairing[1].clone());
 
@@ -110,6 +112,6 @@ impl Solve for D13 {
             // println!("{}:{}", persons.join(","), sum);
         }
 
-        return highest.to_string();
+        return Ok(highest.to_string());
     }
 }

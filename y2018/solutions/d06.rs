@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D06;
 
+#[solution(2018, 6)]
 impl Solve for D06 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut points: HashMap<i32, (i32, i32)> = HashMap::new();
         let mut x_max = 0;
@@ -58,16 +60,11 @@ impl Solve for D06 {
             }
         }
 
-        return largest.to_string();
+        return Ok(largest.to_string());
     }
 
-    fn part2(input: String, path: &String) -> String {
-        let limit: i32;
-        if input == "input".to_string() {
-            limit = 10000;
-        } else {
-            limit = 32;
-        }
+    fn part2(input: String, path: &str) -> Result<String> {
+        let limit: i32 = if input == "input" { 10000 } else { 32 };
         let inputs = file_reader::read_lines(path);
         let mut points: HashMap<i32, (i32, i32)> = HashMap::new();
         let mut x_max = 0;
@@ -90,7 +87,7 @@ impl Solve for D06 {
         for x in 0..x_max + 1 {
             for y in 0..y_max + 1 {
                 let mut dist = 0;
-                for (_, (x_cord, y_cord)) in points.iter() {
+                for (x_cord, y_cord) in points.values() {
                     dist += (x_cord - x).abs() + (y_cord - y).abs();
                 }
                 if dist < limit {
@@ -99,6 +96,6 @@ impl Solve for D06 {
             }
         }
 
-        return area.to_string();
+        return Ok(area.to_string());
     }
 }

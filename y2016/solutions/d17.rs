@@ -1,11 +1,13 @@
+use anyhow::Result;
 use md5::compute;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D17;
 
+#[solution(2016, 17)]
 impl Solve for D17 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let password = inputs.first().unwrap().clone();
 
@@ -13,14 +15,14 @@ impl Solve for D17 {
 
         walk(&password, 0, 0, &"".to_string(), &mut paths);
 
-        paths.sort_by(|x, y| x.len().cmp(&y.len()));
+        paths.sort_by_key(|x| x.len());
 
         let shortest = paths.first().unwrap();
 
-        return shortest.to_string();
+        return Ok(shortest.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let password = inputs.first().unwrap().clone();
 
@@ -28,7 +30,7 @@ impl Solve for D17 {
 
         walk(&password, 0, 0, &"".to_string(), &mut paths);
 
-        paths.sort_by(|x, y| x.len().cmp(&y.len()));
+        paths.sort_by_key(|x| x.len());
 
         let longest: String = paths
             .iter()
@@ -38,7 +40,7 @@ impl Solve for D17 {
             .unwrap()
             .to_string();
 
-        return longest.len().to_string();
+        return Ok(longest.len().to_string());
     }
 }
 
@@ -49,7 +51,7 @@ fn walk(password: &String, x: i32, y: i32, path: &String, paths: &mut Vec<String
     }
     let dir_chars = ['U', 'D', 'L', 'R'];
     for (dir, (new_x, new_y)) in [(0, -1), (0, 1), (-1, 0), (1, 0)].iter().enumerate() {
-        if is_open(x, y, &password, &path, dir) {
+        if is_open(x, y, password, path, dir) {
             let mut new_path = path.clone();
             new_path.push(dir_chars[dir]);
             walk(password, x + *new_x, y + *new_y, &new_path, paths);

@@ -14,5 +14,15 @@ y2016 = {path = "./y2016"}
 y2017 = {path = "./y2017"}
 y2018 = {path = "./y2018"}
 y2025 = {path = "./y2025"}
+y2026 = {path = "./y2026"}
 utils = {path = "./utils"}
 inventory = "0.3"
+
+[workspace]
+members = ["scaffold"]
+
+[workspace.lints.clippy]
+needless_return = "allow"
+
+[lints]
+workspace = true

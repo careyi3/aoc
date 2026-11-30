@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D11;
 
+#[solution(2018, 11)]
 impl Solve for D11 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let num = input.first().unwrap().parse::<i32>().unwrap();
 
@@ -19,10 +21,10 @@ impl Solve for D11 {
             }
         }
 
-        return format!("{},{}", coord.0, coord.1).to_string();
+        return Ok(format!("{},{}", coord.0, coord.1).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let num = input.first().unwrap().parse::<i32>().unwrap();
 
@@ -40,7 +42,7 @@ impl Solve for D11 {
             }
         }
 
-        return format!("{},{},{}", coord.0, coord.1, coord.2).to_string();
+        return Ok(format!("{},{},{}", coord.0, coord.1, coord.2).to_string());
     }
 }
 

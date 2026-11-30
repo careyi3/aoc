@@ -1,11 +1,13 @@
+use anyhow::Result;
 use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D09;
 
+#[solution(2015, 9)]
 impl Solve for D09 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut places: HashSet<String> = HashSet::new();
@@ -36,10 +38,10 @@ impl Solve for D09 {
             total_distances.push(dist);
         }
 
-        return total_distances.iter().min().unwrap().to_string();
+        return Ok(total_distances.iter().min().unwrap().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut places: HashSet<String> = HashSet::new();
@@ -70,7 +72,7 @@ impl Solve for D09 {
             total_distances.push(dist);
         }
 
-        return total_distances.iter().max().unwrap().to_string();
+        return Ok(total_distances.iter().max().unwrap().to_string());
     }
 }
 

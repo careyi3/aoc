@@ -1,12 +1,15 @@
 use anyhow::Result;
 use itertools::Itertools;
 use std::collections::HashSet;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
+
+type Rectangle = ((i64, i64), (i64, i64), i64);
 
 pub struct D09;
 
-impl SolveResult for D09 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 9)]
+impl Solve for D09 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut points: HashSet<(i64, i64)> = HashSet::new();
@@ -29,7 +32,7 @@ impl SolveResult for D09 {
         return Ok(largest.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut points: Vec<(i64, i64)> = vec![];
@@ -55,7 +58,7 @@ impl SolveResult for D09 {
             }
         }
 
-        let mut rectangles: Vec<((i64, i64), (i64, i64), i64)> = points
+        let mut rectangles: Vec<Rectangle> = points
             .iter()
             .combinations(2)
             .map(|combo| {
@@ -66,7 +69,7 @@ impl SolveResult for D09 {
             })
             .collect();
 
-        rectangles.sort_by(|x, y| y.2.cmp(&x.2));
+        rectangles.sort_by_key(|y| std::cmp::Reverse(y.2));
 
         for (a, b, area) in rectangles {
             if rectangle_valid(&a, &b, &polygon_path) {

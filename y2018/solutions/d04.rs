@@ -1,13 +1,15 @@
+use anyhow::Result;
 use chrono::{NaiveDateTime, Timelike};
 use fancy_regex::Regex;
 use itertools::Itertools;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D04;
 
+#[solution(2018, 4)]
 impl Solve for D04 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let events: Vec<(NaiveDateTime, Vec<String>)> = inputs
@@ -41,7 +43,7 @@ impl Solve for D04 {
         let mut max: i32 = 0;
         let mut max_guard = "".to_string();
         for (guard, minutes) in &guards {
-            let count = minutes.iter().count();
+            let count = minutes.len();
             if count as i32 > max {
                 max = count as i32;
                 max_guard = guard.clone();
@@ -61,10 +63,10 @@ impl Solve for D04 {
 
         let id: i32 = max_guard.trim_start_matches('#').parse().unwrap();
 
-        return (id * min).to_string();
+        return Ok((id * min).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let events: Vec<(NaiveDateTime, Vec<String>)> = inputs
@@ -111,7 +113,7 @@ impl Solve for D04 {
 
         let id: i32 = max_guard.trim_start_matches('#').parse().unwrap();
 
-        return (id * min).to_string();
+        return Ok((id * min).to_string());
     }
 }
 

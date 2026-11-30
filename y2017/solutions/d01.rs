@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D01;
 
+#[solution(2017, 1)]
 impl Solve for D01 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let chars: Vec<char> = inputs.first().unwrap().chars().collect();
@@ -18,10 +20,10 @@ impl Solve for D01 {
             }
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let chars: Vec<char> = inputs.first().unwrap().chars().collect();
@@ -36,6 +38,6 @@ impl Solve for D01 {
             }
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 }

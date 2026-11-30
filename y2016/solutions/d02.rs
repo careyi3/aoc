@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D02;
 
+#[solution(2016, 2)]
 impl Solve for D02 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut x = 0;
         let mut y = 0;
@@ -35,12 +37,12 @@ impl Solve for D02 {
                 let y_move = dirs[move_idx][1];
 
                 let new_x = x + x_move;
-                if new_x <= 1 && new_x >= -1 {
+                if (-1..=1).contains(&new_x) {
                     x = new_x;
                 }
 
                 let new_y = y + y_move;
-                if new_y <= 1 && new_y >= -1 {
+                if (-1..=1).contains(&new_y) {
                     y = new_y;
                 }
             }
@@ -48,10 +50,10 @@ impl Solve for D02 {
             code.push(val);
         }
 
-        return code.join("").to_string();
+        return Ok(code.join("").to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut x = -2;
         let mut y = 0;
@@ -99,6 +101,6 @@ impl Solve for D02 {
             code.push(val);
         }
 
-        return code.join("").to_string();
+        return Ok(code.join("").to_string());
     }
 }

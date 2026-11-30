@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::{HashMap, VecDeque};
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D18;
 
+#[solution(2017, 18)]
 impl Solve for D18 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut idx: i64 = 0;
@@ -22,22 +24,22 @@ impl Solve for D18 {
             iter_count += 1;
         }
 
-        return reg["snd"].to_string();
+        return Ok(reg["snd"].to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut zero = Program::new(0, input.clone());
         let mut one = Program::new(1, input.clone());
         let mut first_iter = true;
-        while first_iter || zero.queue.len() > 0 || one.queue.len() > 0 {
+        while first_iter || !zero.queue.is_empty() || !one.queue.is_empty() {
             zero.run(&mut one.queue);
             one.run(&mut zero.queue);
             first_iter = false;
         }
 
-        return one.send_count.to_string();
+        return Ok(one.send_count.to_string());
     }
 }
 
@@ -71,7 +73,7 @@ fn handle(idx: i64, reg: &mut HashMap<String, i64>, params: Vec<String>) -> i64 
         "mod" => {
             let val = parse(reg, params[2].clone());
             reg.entry(params[1].clone())
-                .and_modify(|x| *x = *x % val)
+                .and_modify(|x| *x %= val)
                 .or_insert(0);
         }
         "rcv" => {
@@ -118,7 +120,7 @@ impl Program {
             idx: 0,
             queue: VecDeque::new(),
             send_count: 0,
-            reg: reg,
+            reg,
             commands,
         }
     }
@@ -171,11 +173,11 @@ impl Program {
                 let val = parse(&mut self.reg, params[2].clone());
                 self.reg
                     .entry(params[1].clone())
-                    .and_modify(|x| *x = *x % val)
+                    .and_modify(|x| *x %= val)
                     .or_insert(0);
             }
             "rcv" => {
-                if self.queue.len() > 0 {
+                if !self.queue.is_empty() {
                     let val = self.queue.pop_front().unwrap();
                     self.reg
                         .entry(params[1].clone())

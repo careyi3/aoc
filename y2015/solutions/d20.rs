@@ -1,9 +1,11 @@
-use utils::harness::Solve;
+use anyhow::Result;
+use utils::harness::{solution, Solve};
 
 pub struct D20;
 
+#[solution(2015, 20)]
 impl Solve for D20 {
-    fn part1(_input: String, _path: &String) -> String {
+    fn part1(_input: String, _path: &str) -> Result<String> {
         let target = 36000000;
         let ans;
         let mut i = 1;
@@ -25,10 +27,10 @@ impl Solve for D20 {
             i += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, _path: &String) -> String {
+    fn part2(_input: String, _path: &str) -> Result<String> {
         let target = 36000000;
         let ans;
         let mut i = 1;
@@ -54,6 +56,6 @@ impl Solve for D20 {
             i += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }

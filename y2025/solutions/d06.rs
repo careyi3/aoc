@@ -1,11 +1,12 @@
 use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D06;
 
-impl SolveResult for D06 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 6)]
+impl Solve for D06 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut problems: Vec<Vec<i64>> = vec![];
@@ -50,7 +51,7 @@ impl SolveResult for D06 {
         return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut problems: Vec<Vec<char>> = vec![];
@@ -87,9 +88,9 @@ impl SolveResult for D06 {
             let mut nums = vec![];
             for x in window[0]..window[1] - 1 {
                 let mut num_string = "".to_string();
-                for y in 0..problems.len() {
-                    if x < problems[y].len() {
-                        num_string.push_str(&problems[y][x].to_string());
+                for problem in &problems {
+                    if x < problem.len() {
+                        num_string.push(problem[x]);
                     }
                 }
                 let num = num_string.trim().parse::<i64>()?;

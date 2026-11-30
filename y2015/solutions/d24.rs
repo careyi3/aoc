@@ -1,11 +1,13 @@
+use anyhow::Result;
 use itertools::Itertools;
 use std::collections::HashSet;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D24;
 
+#[solution(2015, 24)]
 impl Solve for D24 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs: Vec<i32> = file_reader::read_lines(path)
             .iter()
             .map(|x| x.parse().unwrap())
@@ -29,10 +31,10 @@ impl Solve for D24 {
             ents.push(ent);
         }
 
-        return ents.iter().min().unwrap().to_string();
+        return Ok(ents.iter().min().unwrap().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs: Vec<i32> = file_reader::read_lines(path)
             .iter()
             .map(|x| x.parse().unwrap())
@@ -56,7 +58,7 @@ impl Solve for D24 {
             ents.push(ent);
         }
 
-        return ents.iter().min().unwrap().to_string();
+        return Ok(ents.iter().min().unwrap().to_string());
     }
 }
 

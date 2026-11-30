@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D07;
 
+#[solution(2017, 7)]
 impl Solve for D07 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut tree: HashMap<String, String> = HashMap::new();
@@ -16,8 +18,7 @@ impl Solve for D07 {
                 tree.entry(parent.clone()).or_insert("".to_string());
             } else {
                 tree.entry(parent.clone()).or_insert("".to_string());
-                for i in 3..segments.len() {
-                    let val = &segments[i];
+                for val in segments.iter().skip(3) {
                     let node = val.replace(",", "");
                     tree.entry(node)
                         .and_modify(|x| *x = parent.to_string())
@@ -28,16 +29,16 @@ impl Solve for D07 {
 
         let mut root: String = "".to_string();
         for (key, val) in tree {
-            if val == "".to_string() {
+            if val.is_empty() {
                 root = key;
                 break;
             }
         }
 
-        return root;
+        return Ok(root);
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut nodes: HashMap<String, (String, i32)> = HashMap::new();
@@ -59,8 +60,7 @@ impl Solve for D07 {
                     .entry(parent.clone())
                     .and_modify(|x| *x = (x.0.clone(), weight))
                     .or_insert(("".to_string(), weight));
-                for i in 3..segments.len() {
-                    let val = &segments[i];
+                for val in segments.iter().skip(3) {
                     let node = val.replace(",", "");
                     nodes
                         .entry(node)
@@ -82,7 +82,7 @@ impl Solve for D07 {
         let mut ans: Vec<i32> = vec![];
         walk(&tree, root.clone(), &mut ans);
 
-        return ans.first().unwrap().to_string();
+        return Ok(ans.first().unwrap().to_string());
     }
 }
 

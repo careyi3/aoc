@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D07;
 
+#[solution(2015, 7)]
 impl Solve for D07 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut commands: HashMap<String, Vec<String>> = HashMap::new();
@@ -14,14 +16,14 @@ impl Solve for D07 {
         for input in inputs {
             let tokens: Vec<String> = input.split(' ').map(|x| x.to_string()).collect();
 
-            let key = format!("{}", tokens.last().unwrap());
+            let key = tokens.last().unwrap().to_string();
             commands.insert(key, tokens);
         }
 
-        return calc(&commands, &"a".to_string(), &mut cache).to_string();
+        return Ok(calc(&commands, &"a".to_string(), &mut cache).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut commands: HashMap<String, Vec<String>> = HashMap::new();
@@ -30,11 +32,11 @@ impl Solve for D07 {
         for input in inputs {
             let tokens: Vec<String> = input.split(' ').map(|x| x.to_string()).collect();
 
-            let key = format!("{}", tokens.last().unwrap());
+            let key = tokens.last().unwrap().to_string();
             commands.insert(key, tokens);
         }
 
-        return calc(&commands, &"a".to_string(), &mut cache).to_string();
+        return Ok(calc(&commands, &"a".to_string(), &mut cache).to_string());
     }
 }
 
@@ -45,7 +47,7 @@ fn parse_or_compute(
 ) -> u16 {
     return match command.parse() {
         Ok(n) => n,
-        Err(_) => calc(commands, &command, cache),
+        Err(_) => calc(commands, command, cache),
     };
 }
 

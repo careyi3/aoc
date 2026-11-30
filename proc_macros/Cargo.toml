@@ -6,11 +6,13 @@ authors = ["Ian Carey"]
 description = "Proc Macros for Advent of Code"
 
 [lib]
-proc_macro = true
+proc-macro = true
 name = "proc_macros"
 path = "src/lib.rs"
 
 [dependencies]
-syn = "2.0"
+syn = { version = "2.0", features = ["full"] }
 quote = "1.0"
 proc-macro2 = "1.0.74"
+[lints]
+workspace = true

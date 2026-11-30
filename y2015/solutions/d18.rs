@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D18;
 
+#[solution(2015, 18)]
 impl Solve for D18 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut lights: HashMap<(i32, i32), i32> = HashMap::new();
         for (y, line) in inputs.iter().enumerate() {
@@ -42,10 +44,10 @@ impl Solve for D18 {
             lights = temp_lights;
         }
 
-        return lights.values().into_iter().sum::<i32>().to_string();
+        return Ok(lights.values().sum::<i32>().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut lights: HashMap<(i32, i32), i32> = HashMap::new();
         for (y, line) in inputs.iter().enumerate() {
@@ -92,7 +94,7 @@ impl Solve for D18 {
             lights.insert((99, 0), 1);
         }
 
-        return lights.values().into_iter().sum::<i32>().to_string();
+        return Ok(lights.values().sum::<i32>().to_string());
     }
 }
 

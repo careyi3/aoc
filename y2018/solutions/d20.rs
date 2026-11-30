@@ -3,12 +3,13 @@ use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
 
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D20;
 
-impl SolveResult for D20 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2018, 20)]
+impl Solve for D20 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         let dirs: Vec<char> = input.chars().collect();
 
@@ -75,13 +76,10 @@ impl SolveResult for D20 {
                 let next_x = x + dir[0];
                 let next_y = y + dir[1];
                 let item = pq.get(&(next_x, next_y));
-                match item {
-                    Some(item) => {
-                        if dist_num + 1 < item.1 .0 {
-                            pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
-                        }
+                if let Some(item) = item {
+                    if dist_num + 1 < item.1 .0 {
+                        pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
                     }
-                    None => {}
                 }
             }
         }
@@ -91,7 +89,7 @@ impl SolveResult for D20 {
         return Ok((ans / 2).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         let dirs: Vec<char> = input.chars().collect();
 
@@ -160,13 +158,10 @@ impl SolveResult for D20 {
                 let next_x = x + dir[0];
                 let next_y = y + dir[1];
                 let item = pq.get(&(next_x, next_y));
-                match item {
-                    Some(item) => {
-                        if dist_num + 1 < item.1 .0 {
-                            pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
-                        }
+                if let Some(item) = item {
+                    if dist_num + 1 < item.1 .0 {
+                        pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
                     }
-                    None => {}
                 }
             }
         }

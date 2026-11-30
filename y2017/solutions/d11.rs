@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D11;
 
+#[solution(2017, 11)]
 impl Solve for D11 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let path: Vec<String> = input
             .first()
@@ -26,10 +28,10 @@ impl Solve for D11 {
 
         let dist = (current_coord.0.abs() + current_coord.1.abs() + current_coord.2.abs()) / 2;
 
-        return dist.to_string();
+        return Ok(dist.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let path: Vec<String> = input
             .first()
@@ -53,7 +55,7 @@ impl Solve for D11 {
             }
         }
 
-        return highest.to_string();
+        return Ok(highest.to_string());
     }
 }
 

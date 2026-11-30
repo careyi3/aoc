@@ -1,5 +1,6 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D22;
 
@@ -21,8 +22,9 @@ struct Spell {
     effect: Option<Effect>,
 }
 
+#[solution(2015, 22)]
 impl Solve for D22 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut boss_stats: HashMap<String, i32> = HashMap::new();
         for stat in inputs {
@@ -57,10 +59,10 @@ impl Solve for D22 {
 
         let result = scores.iter().min().unwrap();
 
-        return result.to_string();
+        return Ok(result.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut boss_stats: HashMap<String, i32> = HashMap::new();
         for stat in inputs {
@@ -95,7 +97,7 @@ impl Solve for D22 {
 
         let result = scores.iter().min().unwrap();
 
-        return result.to_string();
+        return Ok(result.to_string());
     }
 }
 
@@ -176,6 +178,7 @@ fn setup() -> (HashMap<String, Spell>, HashMap<String, Effect>) {
     return (spells, effects);
 }
 
+#[allow(clippy::too_many_arguments)]
 fn fight(
     spells: HashMap<String, Spell>,
     effects: HashMap<String, Effect>,
@@ -217,8 +220,8 @@ fn fight(
         fight(
             spells,
             effects,
-            player.clone(),
-            boss.clone(),
+            player,
+            boss,
             active_effects.clone(),
             turn + 1,
             cost,
@@ -228,8 +231,8 @@ fn fight(
     } else {
         for key in spells.keys() {
             let spell = spells[key].clone();
-            let mut new_player = player.clone();
-            let mut new_boss = boss.clone();
+            let mut new_player = player;
+            let mut new_boss = boss;
             let mut new_active_effects = active_effects.clone();
             if active_effects.contains_key(&spell.name)
                 && *active_effects.get(&spell.name).unwrap() > 0
@@ -244,8 +247,7 @@ fn fight(
             new_player.1 -= spell.cost;
             new_player.0 += spell.heal;
             new_boss.0 -= spell.damage;
-            if spell.effect.is_some() {
-                let effect = spell.effect.unwrap();
+            if let Some(effect) = spell.effect {
                 new_active_effects
                     .entry(effect.name)
                     .and_modify(|x| *x = effect.duration);

@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashSet;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D01;
 
+#[solution(2016, 1)]
 impl Solve for D01 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let instructions: Vec<String> = input[0].split(", ").map(|x| x.to_string()).collect();
         let mut current_dir: usize = 1;
@@ -33,10 +35,10 @@ impl Solve for D01 {
             }
         }
 
-        return (x.abs() + y.abs()).to_string();
+        return Ok((x.abs() + y.abs()).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let instructions: Vec<String> = input[0].split(", ").map(|x| x.to_string()).collect();
         let mut current_dir: usize = 1;
@@ -106,6 +108,6 @@ impl Solve for D01 {
             }
         }
 
-        return (x.abs() + y.abs()).to_string();
+        return Ok((x.abs() + y.abs()).to_string());
     }
 }

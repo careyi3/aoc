@@ -1,33 +1,34 @@
 use std::env;
 use std::process;
 
-use utils::harness::get_year_runner;
+use utils::harness::find_solution;
 
-#[allow(unused_imports)]
-use y2015::Y2015;
-#[allow(unused_imports)]
-use y2016::Y2016;
-#[allow(unused_imports)]
-use y2017::Y2017;
-#[allow(unused_imports)]
-use y2018::Y2018;
-#[allow(unused_imports)]
-use y2025::Y2025;
+extern crate y2015;
+extern crate y2016;
+extern crate y2017;
+extern crate y2018;
+extern crate y2025;
+extern crate y2026;
 
 fn main() {
     let (year, day, part, input) = parse_args();
-    let path = format!("./inputs/{}/{}/{}", year, day, input);
+    let path = format!("./inputs/{}/{:02}/{}", year, day, input);
 
-    let func = get_year_runner(year).unwrap_or_else(|| {
-        eprintln!("error: year {} not found", year);
+    let solution = find_solution(year, day).unwrap_or_else(|| {
+        eprintln!("error: no solution registered for {} day {:02}", year, day);
         process::exit(1);
     });
 
-    let answer = func(day, part, input, path);
-    println!("Answer:\t{}", answer);
+    match (solution.solve)(part, input, path) {
+        Ok(answer) => println!("Answer:\t{}", answer),
+        Err(error) => {
+            eprintln!("error: {:#}", error);
+            process::exit(1);
+        }
+    }
 }
 
-fn parse_args() -> (i32, String, i32, String) {
+fn parse_args() -> (i32, u32, i32, String) {
     let mut args: Vec<String> = env::args().collect();
     let year_num;
     let day_num;

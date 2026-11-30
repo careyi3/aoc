@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D25;
 
+#[solution(2017, 25)]
 impl Solve for D25 {
-    fn part1(_input: String, _path: &String) -> String {
+    fn part1(_input: String, _path: &str) -> Result<String> {
         let mut state: String = "A".to_string();
         let states: HashMap<String, (i32, i32, String, i32, i32, String)> = HashMap::from([
             (
@@ -53,12 +55,12 @@ impl Solve for D25 {
             }
         }
 
-        return tape.len().to_string();
+        return Ok(tape.len().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
-        return input.first().unwrap().to_string();
+        return Ok(input.first().unwrap().to_string());
     }
 }

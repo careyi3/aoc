@@ -1,10 +1,12 @@
+use anyhow::Result;
 use fancy_regex::Regex;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D11;
 
+#[solution(2016, 11)]
 impl Solve for D11 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let greg = Regex::new(r"(\w+) generator").unwrap();
@@ -19,12 +21,12 @@ impl Solve for D11 {
             }
         }
 
-        return "".to_string();
+        return Ok("".to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
-        return input.first().unwrap().to_string();
+        return Ok(input.first().unwrap().to_string());
     }
 }

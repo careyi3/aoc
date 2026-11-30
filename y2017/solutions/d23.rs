@@ -1,11 +1,13 @@
+use anyhow::Result;
 use pprint::{Doc, PRINTER};
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D23;
 
+#[solution(2017, 23)]
 impl Solve for D23 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut idx: i64 = 0;
@@ -17,10 +19,10 @@ impl Solve for D23 {
                 .collect();
             idx = handle(&mut reg, idx, params);
         }
-        return reg["mul"].to_string();
+        return Ok(reg["mul"].to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut idx: i64 = 0;
@@ -36,7 +38,7 @@ impl Solve for D23 {
             let doc = Doc::from(&reg);
             println!("{}", PRINTER.pprint(doc));
         }
-        return reg["h"].to_string();
+        return Ok(reg["h"].to_string());
     }
 }
 

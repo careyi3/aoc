@@ -1,5 +1,5 @@
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D12;
 
@@ -34,7 +34,6 @@ fn parse_input(lines: &[String]) -> Input {
             if label.contains('x') {
                 let dims: Vec<usize> = label.split('x').map(|s| s.parse().unwrap()).collect();
                 let values: Vec<usize> = parts[1]
-                    .trim()
                     .split_whitespace()
                     .map(|s| s.parse().unwrap())
                     .collect();
@@ -52,8 +51,9 @@ fn parse_input(lines: &[String]) -> Input {
     Input { grids }
 }
 
-impl SolveResult for D12 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 12)]
+impl Solve for D12 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let lines = file_reader::read_lines(path);
         let input = parse_input(&lines);
 
@@ -71,7 +71,7 @@ impl SolveResult for D12 {
         Ok(defo_true.to_string())
     }
 
-    fn part2(_input: String, _path: &String) -> Result<String> {
+    fn part2(_input: String, _path: &str) -> Result<String> {
         Ok("".to_string())
     }
 }

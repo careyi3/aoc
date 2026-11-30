@@ -2,7 +2,9 @@ use std::collections::HashSet;
 
 use anyhow::Result;
 use utils::{
-    annimations::save_annimation_data, annimations::Frame, file_reader, harness::SolveResult,
+    animations::{self, Recorder},
+    file_reader,
+    harness::{solution, Solve},
 };
 
 pub struct D04;
@@ -18,8 +20,9 @@ const DIRS: [[i32; 2]; 8] = [
     [1, 1],
 ];
 
-impl SolveResult for D04 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 4)]
+impl Solve for D04 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashSet<(i32, i32)> = HashSet::new();
@@ -41,7 +44,7 @@ impl SolveResult for D04 {
         return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashSet<(i32, i32)> = HashSet::new();
@@ -53,8 +56,15 @@ impl SolveResult for D04 {
             }
         }
 
+        let mut rec = Recorder::new("2025 Day 4");
+        rec.frame_delay(250.0);
+        let grid = rec.grid("map", input[0].len(), input.len());
+        rec.state(grid, "roll", "#0a0a0a")
+            .state(grid, "removed", "#ffff00");
+        rec.set_all(grid, map.iter().copied(), "roll");
+        rec.frame("Start");
+
         let mut count = 0;
-        let mut frames: Vec<Frame> = vec![];
         let mut step = 0;
         loop {
             let mut to_remove: Vec<(i32, i32)> = vec![];
@@ -64,18 +74,20 @@ impl SolveResult for D04 {
                     to_remove.push((*x, *y));
                 }
             }
-            if to_remove.len() == 0 {
-                frames.push(generate_frame(&map, &to_remove, step));
+            if to_remove.is_empty() {
                 break;
             }
             for coords in &to_remove {
-                map.remove(&coords);
+                map.remove(coords);
             }
-            frames.push(generate_frame(&map, &to_remove, step));
+            rec.set_all(grid, to_remove.iter().copied(), "removed");
+            rec.var("removed", count);
+            rec.frame(format!("Iteration: {}", step));
+            rec.set_all(grid, to_remove.iter().copied(), "empty");
             step += 1;
         }
 
-        save_annimation_data("2025_day_4".to_string(), 140, 140, frames, 250.0);
+        animations::save(rec, "2025_day_4");
 
         return Ok(count.to_string());
     }
@@ -91,31 +103,4 @@ fn count_adjacent(map: &HashSet<(i32, i32)>, x: i32, y: i32) -> i32 {
         }
     }
     return count;
-}
-
-fn generate_frame(map: &HashSet<(i32, i32)>, to_remove: &Vec<(i32, i32)>, step: usize) -> Frame {
-    let mut grid: Vec<Vec<u8>> = vec![];
-    for y in 0..140 {
-        let mut line = vec![];
-        for x in 0..140 {
-            if map.contains(&(x, y)) {
-                line.push(1);
-            } else {
-                line.push(0);
-            }
-        }
-        grid.push(line);
-    }
-
-    let highlighted = to_remove
-        .iter()
-        .map(|(x, y)| (*x as usize, *y as usize))
-        .collect();
-
-    return Frame {
-        step,
-        message: format!("Iteration: {}", step),
-        grid,
-        highlighted,
-    };
 }

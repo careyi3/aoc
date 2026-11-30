@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D25;
 
+#[solution(2016, 25)]
 impl Solve for D25 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut j = 0;
@@ -45,15 +47,17 @@ impl Solve for D25 {
             j += 1;
         }
 
-        return j.to_string();
+        return Ok(j.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
-        return input.first().unwrap().to_string();
+        return Ok(input.first().unwrap().to_string());
     }
 }
+
+type Command = fn(i32, &mut Vec<Vec<String>>, &mut HashMap<String, i32>, &mut Vec<i32>, String, String) -> i32;
 
 fn setup(
     a: i32,
@@ -61,14 +65,7 @@ fn setup(
     HashMap<String, i32>,
     HashMap<
         String,
-        fn(
-            i32,
-            &mut Vec<Vec<String>>,
-            &mut HashMap<String, i32>,
-            &mut Vec<i32>,
-            String,
-            String,
-        ) -> i32,
+        Command,
     >,
 ) {
     let registers: HashMap<String, i32> = HashMap::from([
@@ -202,80 +199,31 @@ fn setup(
 
     let commands: HashMap<
         String,
-        fn(
-            i32,
-            &mut Vec<Vec<String>>,
-            &mut HashMap<String, i32>,
-            &mut Vec<i32>,
-            String,
-            String,
-        ) -> i32,
+        Command,
     > = HashMap::from([
         (
             "cpy".to_string(),
-            cpy as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            cpy as Command,
         ),
         (
             "inc".to_string(),
-            inc as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            inc as Command,
         ),
         (
             "dec".to_string(),
-            dec as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            dec as Command,
         ),
         (
             "jnz".to_string(),
-            jnz as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            jnz as Command,
         ),
         (
             "tgl".to_string(),
-            tgl as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            tgl as Command,
         ),
         (
             "out".to_string(),
-            out as fn(
-                i32,
-                &mut Vec<Vec<String>>,
-                &mut HashMap<String, i32>,
-                &mut Vec<i32>,
-                String,
-                String,
-            ) -> i32,
+            out as Command,
         ),
     ]);
     return (registers, commands);

@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D12;
 
+#[solution(2018, 12)]
 impl Solve for D12 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut pots: HashSet<i32> = HashSet::new();
@@ -42,7 +44,7 @@ impl Solve for D12 {
                 }
                 if rules.contains_key(&key) {
                     let res = rules[&key].clone();
-                    if res == "#".to_string() {
+                    if res == "#" {
                         temp.insert(i);
                     }
                 }
@@ -50,10 +52,10 @@ impl Solve for D12 {
             pots = temp;
         }
 
-        return pots.iter().sum::<i32>().to_string();
+        return Ok(pots.iter().sum::<i32>().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut pots: HashSet<i32> = HashSet::new();
@@ -90,7 +92,7 @@ impl Solve for D12 {
                 }
                 if rules.contains_key(&key) {
                     let res = rules[&key].clone();
-                    if res == "#".to_string() {
+                    if res == "#" {
                         temp.insert(i);
                     }
                 }
@@ -100,6 +102,6 @@ impl Solve for D12 {
 
         let val = pots.iter().sum::<i32>();
 
-        return (69 * (50000000000 - 102) + val as i64).to_string();
+        return Ok((69 * (50000000000 - 102) + val as i64).to_string());
     }
 }

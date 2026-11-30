@@ -1,12 +1,13 @@
 use std::collections::HashMap;
 
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D11;
 
-impl SolveResult for D11 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 11)]
+impl Solve for D11 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashMap<String, Vec<String>> = HashMap::new();
@@ -23,7 +24,7 @@ impl SolveResult for D11 {
         return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashMap<String, Vec<String>> = HashMap::new();

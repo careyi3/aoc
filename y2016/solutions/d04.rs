@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D04;
 
+#[solution(2016, 4)]
 impl Solve for D04 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut sum = 0;
@@ -39,10 +41,10 @@ impl Solve for D04 {
             }
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut valids: Vec<(Vec<String>, i32)> = vec![];
@@ -97,6 +99,6 @@ impl Solve for D04 {
             answers.insert(words.join(" "), secord_id);
         }
 
-        return answers["northpole object storage"].to_string();
+        return Ok(answers["northpole object storage"].to_string());
     }
 }

@@ -1,20 +1,20 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D13;
 
+#[solution(2018, 13)]
 impl Solve for D13 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         const DIRS: [[i32; 2]; 4] = [[-1, 0], [0, -1], [1, 0], [0, 1]];
 
         let mut map: HashMap<(i32, i32), [[i32; 4]; 4]> = HashMap::new();
         let mut carts: HashMap<(i32, i32), (i32, i32)> = HashMap::new();
-        let mut y = 0;
-        for line in input {
-            let mut x = 0;
-            for char in line.chars() {
+        for (y, line) in (0..).zip(input) {
+            for (x, char) in (0..).zip(line.chars()) {
                 match char {
                     '>' => {
                         carts.insert((x, y), (2, 0));
@@ -76,9 +76,7 @@ impl Solve for D13 {
                     }
                     _ => {}
                 }
-                x += 1;
             }
-            y += 1;
         }
 
         let ans_x;
@@ -122,20 +120,18 @@ impl Solve for D13 {
             carts = new_carts;
         }
 
-        return format!("{},{}", ans_x, ans_y);
+        return Ok(format!("{},{}", ans_x, ans_y));
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         const DIRS: [[i32; 2]; 4] = [[-1, 0], [0, -1], [1, 0], [0, 1]];
 
         let mut map: HashMap<(i32, i32), [[i32; 4]; 4]> = HashMap::new();
         let mut carts: HashMap<(i32, i32), (i32, i32)> = HashMap::new();
-        let mut y = 0;
-        for line in input {
-            let mut x = 0;
-            for char in line.chars() {
+        for (y, line) in (0..).zip(input) {
+            for (x, char) in (0..).zip(line.chars()) {
                 match char {
                     '>' => {
                         carts.insert((x, y), (2, 0));
@@ -197,9 +193,7 @@ impl Solve for D13 {
                     }
                     _ => {}
                 }
-                x += 1;
             }
-            y += 1;
         }
 
         let ans_x;
@@ -261,6 +255,6 @@ impl Solve for D13 {
             carts = new_carts;
         }
 
-        return format!("{},{}", ans_x, ans_y);
+        return Ok(format!("{},{}", ans_x, ans_y));
     }
 }

@@ -1,17 +1,18 @@
+use anyhow::Result;
 use fancy_regex::Regex;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D15;
 
+#[solution(2016, 15)]
 impl Solve for D15 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let num_positions_reg = Regex::new(r"(\d+) positions;").unwrap();
         let start_position_reg = Regex::new(r"position (\d+)\.").unwrap();
         let mut discs: HashMap<i32, (i32, i32)> = HashMap::new();
-        let mut disc_num = 1;
-        for input in inputs {
+        for (disc_num, input) in (1..).zip(inputs) {
             let num_positions = num_positions_reg
                 .captures(&input)
                 .unwrap()
@@ -31,7 +32,6 @@ impl Solve for D15 {
                 .parse()
                 .unwrap();
             discs.insert(disc_num, (num_positions, start_position));
-            disc_num += 1;
         }
 
         let mut t = 0;
@@ -50,16 +50,15 @@ impl Solve for D15 {
             t += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let num_positions_reg = Regex::new(r"(\d+) positions;").unwrap();
         let start_position_reg = Regex::new(r"position (\d+)\.").unwrap();
         let mut discs: HashMap<i32, (i32, i32)> = HashMap::new();
-        let mut disc_num = 1;
-        for input in inputs {
+        for (disc_num, input) in (1..).zip(inputs) {
             let num_positions = num_positions_reg
                 .captures(&input)
                 .unwrap()
@@ -79,7 +78,6 @@ impl Solve for D15 {
                 .parse()
                 .unwrap();
             discs.insert(disc_num, (num_positions, start_position));
-            disc_num += 1;
         }
 
         discs.insert(7, (11, 0));
@@ -100,6 +98,6 @@ impl Solve for D15 {
             t += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }

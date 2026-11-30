@@ -1,19 +1,20 @@
 use std::collections::VecDeque;
 
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D05;
 
-impl SolveResult for D05 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 5)]
+impl Solve for D05 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut ranges: Vec<Vec<i64>> = vec![];
         let mut ids: Vec<i64> = vec![];
         let mut reading_ranges = true;
         for line in input {
-            if line == "" {
+            if line.is_empty() {
                 reading_ranges = false;
                 continue;
             }
@@ -40,12 +41,12 @@ impl SolveResult for D05 {
         return Ok(fresh.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut ranges: VecDeque<Vec<i64>> = VecDeque::new();
         for line in input {
-            if line == "" {
+            if line.is_empty() {
                 break;
             }
             let range: Vec<i64> = line.split('-').map(|x| x.parse::<i64>().unwrap()).collect();

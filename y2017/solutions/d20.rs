@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D20;
 
+#[solution(2017, 20)]
 impl Solve for D20 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut particles: Vec<Particle> = inputs
             .iter()
@@ -19,10 +21,10 @@ impl Solve for D20 {
             particles.sort();
         }
 
-        return particles.first().unwrap().id.to_string();
+        return Ok(particles.first().unwrap().id.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut particles: Vec<Particle> = inputs
             .iter()
@@ -35,7 +37,7 @@ impl Solve for D20 {
             particles = strictly_unique(&particles);
         }
 
-        return particles.len().to_string();
+        return Ok(particles.len().to_string());
     }
 }
 
@@ -53,7 +55,7 @@ fn strictly_unique<T: Eq + Hash + Clone>(items: &Vec<T>) -> Vec<T> {
         .collect()
 }
 
-#[derive(Clone, Ord, Eq)]
+#[derive(Clone, Eq)]
 struct Particle {
     id: i64,
     x: i64,
@@ -68,7 +70,7 @@ struct Particle {
 }
 
 impl Particle {
-    pub fn new(id: i64, input: &String) -> Self {
+    pub fn new(id: i64, input: &str) -> Self {
         let stuff: Vec<String> = input
             .split(", ")
             .map(|x| x[3..x.len() - 1].to_string())
@@ -114,9 +116,15 @@ impl Particle {
     }
 }
 
+impl Ord for Particle {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.dist().cmp(&other.dist())
+    }
+}
+
 impl PartialOrd for Particle {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        return Some(self.dist().cmp(&other.dist()));
+        Some(self.cmp(other))
     }
 }
 

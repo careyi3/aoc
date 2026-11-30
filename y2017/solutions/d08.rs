@@ -1,10 +1,12 @@
+use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D08;
 
+#[solution(2017, 8)]
 impl Solve for D08 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut registers: HashMap<String, i32> = HashMap::new();
@@ -23,10 +25,10 @@ impl Solve for D08 {
             }
         }
 
-        return registers.values().max().unwrap().to_string();
+        return Ok(registers.values().max().unwrap().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut registers: HashMap<String, i32> = HashMap::new();
@@ -50,18 +52,12 @@ impl Solve for D08 {
             }
         }
 
-        return highest.to_string();
+        return Ok(highest.to_string());
     }
 }
 
 fn condition(registers: &mut HashMap<String, i32>, reg: String, con: String, val: i32) -> bool {
-    let test_val;
-    if registers.contains_key(&reg) {
-        test_val = registers[&reg];
-    } else {
-        registers.insert(reg, 0);
-        test_val = 0;
-    }
+    let test_val = *registers.entry(reg).or_insert(0);
 
     match con.as_str() {
         ">" => {
@@ -100,7 +96,7 @@ fn condition(registers: &mut HashMap<String, i32>, reg: String, con: String, val
 }
 
 fn operation(registers: &mut HashMap<String, i32>, reg: String, op: String, val: i32) {
-    if op == "inc".to_string() {
+    if op == "inc" {
         registers
             .entry(reg)
             .and_modify(|x| *x += val)

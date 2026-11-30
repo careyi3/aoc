@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D10;
 
+#[solution(2017, 10)]
 impl Solve for D10 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let lengths: Vec<usize> = input
             .first()
@@ -14,8 +16,7 @@ impl Solve for D10 {
         let mut nums: Vec<usize> = (0..=255).collect();
 
         let mut position = 0;
-        let mut skip = 0;
-        for length in lengths {
+        for (skip, length) in lengths.into_iter().enumerate() {
             let target = length / 2;
             for i in 0..target {
                 let nums_len = nums.len();
@@ -27,16 +28,15 @@ impl Solve for D10 {
                 nums[position_one] = two;
             }
             position = (position + skip + length) % nums.len();
-            skip += 1;
         }
 
         let ans1 = nums[0];
         let ans2 = nums[1];
 
-        return (ans1 * ans2).to_string();
+        return Ok((ans1 * ans2).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let chars: Vec<char> = input.first().unwrap().chars().collect();
 
@@ -79,7 +79,7 @@ impl Solve for D10 {
                 answer.push(xor);
                 xor = *num as u8;
             } else {
-                xor = xor ^ *num as u8
+                xor ^= *num as u8
             }
         }
         answer.push(xor);
@@ -89,6 +89,6 @@ impl Solve for D10 {
             answer_string.push_str(&format!("{:02x}", num));
         }
 
-        return answer_string;
+        return Ok(answer_string);
     }
 }

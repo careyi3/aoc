@@ -1,13 +1,15 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D06;
 
+#[solution(2016, 6)]
 impl Solve for D06 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
-        let length = inputs.clone().first().unwrap().chars().into_iter().count();
+        let length = inputs.clone().first().unwrap().chars().count();
 
         let mut data: HashMap<usize, HashMap<char, i32>> = HashMap::new();
         for input in inputs {
@@ -21,20 +23,20 @@ impl Solve for D06 {
         }
 
         let mut ans: String = "".to_string();
-        for i in 0 as usize..length {
+        for i in 0_usize..length {
             let letters = &data[&i];
             let mut contents: Vec<(&char, &i32)> = letters.iter().collect();
-            contents.sort_unstable_by_key(|s| (s.1));
+            contents.sort_unstable_by_key(|s| s.1 );
             contents.reverse();
             ans.push(*contents.first().unwrap().0);
         }
 
-        return ans;
+        return Ok(ans);
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
-        let length = inputs.clone().first().unwrap().chars().into_iter().count();
+        let length = inputs.clone().first().unwrap().chars().count();
 
         let mut data: HashMap<usize, HashMap<char, i32>> = HashMap::new();
         for input in inputs {
@@ -48,13 +50,13 @@ impl Solve for D06 {
         }
 
         let mut ans: String = "".to_string();
-        for i in 0 as usize..length {
+        for i in 0_usize..length {
             let letters = &data[&i];
             let mut contents: Vec<(&char, &i32)> = letters.iter().collect();
-            contents.sort_unstable_by_key(|s| (s.1));
+            contents.sort_unstable_by_key(|s| s.1 );
             ans.push(*contents.first().unwrap().0);
         }
 
-        return ans;
+        return Ok(ans);
     }
 }

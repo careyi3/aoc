@@ -24,6 +24,12 @@ pub struct CycleDetector<K, V> {
     pub cycle_detected: bool,
 }
 
+impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> Default for CycleDetector<K, V> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> CycleDetector<K, V> {
     pub fn push(&mut self, key: K, value: V) {
         self.values.push(value);
@@ -35,7 +41,7 @@ impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> CycleDetector<K, V> {
 
                 let mut cyc_len = 0;
                 let mut cyc_start = 100_000;
-                for (_, occurrences) in self.seen.iter() {
+                for occurrences in self.seen.values() {
                     if occurrences.len() <= 3 {
                         continue;
                     }

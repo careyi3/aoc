@@ -2,10 +2,10 @@ use std::collections::HashMap;
 
 use anyhow::Result;
 use utils::{
-    annimations::{save_annimation_data, Frame},
+    animations::{self, Grid, Recorder},
     cycle_detection::{digest_map, CycleDetector},
     file_reader,
-    harness::SolveResult,
+    harness::{solution, Solve},
 };
 
 pub struct D18;
@@ -21,8 +21,9 @@ const DIRS: [(i32, i32); 8] = [
     (-1, 1),
 ];
 
-impl SolveResult for D18 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2018, 18)]
+impl Solve for D18 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
@@ -33,7 +34,7 @@ impl SolveResult for D18 {
             }
         }
 
-        let mut frames: Vec<Frame> = vec![];
+        let (mut rec, grid) = recorder(&input);
 
         let mut i = 0;
         while i < 1000 {
@@ -69,8 +70,7 @@ impl SolveResult for D18 {
             }
 
             map = new_map;
-            let frame = generate_frame(&map, 50, 50, i);
-            frames.push(frame);
+            draw(&mut rec, grid, &map, i);
             i += 1;
         }
 
@@ -85,18 +85,12 @@ impl SolveResult for D18 {
             }
         }
 
-        save_annimation_data(
-            "2018_day_18".to_string(),
-            50 as usize,
-            50 as usize,
-            frames,
-            250.0,
-        );
+        animations::save(rec, "2018_day_18");
 
         return Ok((forest * lumberyard).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
@@ -107,7 +101,7 @@ impl SolveResult for D18 {
             }
         }
 
-        let mut frames: Vec<Frame> = vec![];
+        let (mut rec, grid) = recorder(&input);
 
         let mut cycle_detector = CycleDetector::<u64, i32>::new();
         let mut i = 0;
@@ -144,13 +138,12 @@ impl SolveResult for D18 {
             }
 
             map = new_map;
-            let frame = generate_frame(&map, 50, 50, i);
-            frames.push(frame);
+            draw(&mut rec, grid, &map, i);
 
             let mut forest = 0;
             let mut lumberyard = 0;
 
-            for (_, c) in &map {
+            for c in map.values() {
                 match c {
                     '|' => forest += 1,
                     '#' => lumberyard += 1,
@@ -165,13 +158,8 @@ impl SolveResult for D18 {
             i += 1;
         }
 
-        save_annimation_data(
-            "2018_day_18".to_string(),
-            50 as usize,
-            50 as usize,
-            frames,
-            150.0,
-        );
+        rec.frame_delay(150.0);
+        animations::save(rec, "2018_day_18");
         return Ok(cycle_detector.get(1000000000).to_string());
     }
 }
@@ -182,41 +170,31 @@ fn get_neighbours(x: i32, y: i32, map: &HashMap<(i32, i32), char>) -> (i32, i32,
     let mut yard = 0;
 
     for (dx, dy) in DIRS {
-        match map.get(&(x + dx, y + dy)) {
-            Some(x) => match *x {
-                '|' => trees += 1,
-                '#' => yard += 1,
-                '.' => open += 1,
-                _ => {}
-            },
-            None => {}
-        }
+        if let Some(x) = map.get(&(x + dx, y + dy)) { match *x {
+            '|' => trees += 1,
+            '#' => yard += 1,
+            '.' => open += 1,
+            _ => {}
+        } }
     }
 
     return (open, trees, yard);
 }
 
-fn generate_frame(map: &HashMap<(i32, i32), char>, width: i32, height: i32, step: usize) -> Frame {
-    let mut grid: Vec<Vec<u8>> = vec![];
-    for y in 0..height {
-        let mut line = vec![];
-        for x in 0..width {
-            match map.get(&(x, y)) {
-                Some(c) => match *c {
-                    '|' => line.push(4),
-                    '#' => line.push(1),
-                    '.' => line.push(0),
-                    _ => {}
-                },
-                None => {}
-            }
-        }
-        grid.push(line);
-    }
-    return Frame {
-        step,
-        message: format!("Iteration: {}", step),
-        grid,
-        highlighted: vec![],
-    };
+fn recorder(input: &[String]) -> (Recorder, Grid) {
+    let mut rec = Recorder::new("2018 Day 18");
+    rec.frame_delay(250.0);
+    let grid = rec.grid("area", input[0].len(), input.len());
+    rec.state(grid, "trees", "#2e8b57")
+        .state(grid, "lumberyard", "#8b5a2b");
+    (rec, grid)
+}
+
+fn draw(rec: &mut Recorder, grid: Grid, map: &HashMap<(i32, i32), char>, step: usize) {
+    rec.redraw(grid, |x, y| match map.get(&(x as i32, y as i32)) {
+        Some('|') => "trees",
+        Some('#') => "lumberyard",
+        _ => "empty",
+    });
+    rec.frame(format!("Iteration: {}", step));
 }

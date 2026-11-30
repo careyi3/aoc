@@ -1,0 +1,11 @@
+[package]
+name = "scaffold"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ian Carey"]
+description = "Scaffolds new Advent of Code years and days"
+
+[dependencies]
+
+[lints]
+workspace = true

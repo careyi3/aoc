@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::VecDeque;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D15;
 
+#[solution(2017, 15)]
 impl Solve for D15 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let mut seeds: Vec<u64> = vec![];
         for line in input {
@@ -26,10 +28,10 @@ impl Solve for D15 {
             i += 1;
         }
 
-        return matches.len().to_string();
+        return Ok(matches.len().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let mut seeds: Vec<u64> = vec![];
         for line in input {
@@ -46,13 +48,13 @@ impl Solve for D15 {
         while checked < 5000000 {
             gen_a = (gen_a * 16807) % 2147483647;
             gen_b = (gen_b * 48271) % 2147483647;
-            if gen_a % 4 == 0 {
+            if gen_a.is_multiple_of(4) {
                 a_s.push_front(gen_a as u16);
             }
-            if gen_b % 8 == 0 {
+            if gen_b.is_multiple_of(8) {
                 b_s.push_front(gen_b as u16);
             }
-            if a_s.len() > 0 && b_s.len() > 0 {
+            if !a_s.is_empty() && !b_s.is_empty() {
                 let a = a_s.pop_back().unwrap();
                 let b = b_s.pop_back().unwrap();
                 if a == b {
@@ -62,6 +64,6 @@ impl Solve for D15 {
             }
         }
 
-        return matched.to_string();
+        return Ok(matched.to_string());
     }
 }

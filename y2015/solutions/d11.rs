@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D11;
 
+#[solution(2015, 11)]
 impl Solve for D11 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let mut password: Vec<char> = file_reader::read_lines(path)
             .first()
             .unwrap()
@@ -19,10 +21,10 @@ impl Solve for D11 {
             }
         }
 
-        return password.into_iter().collect::<String>();
+        return Ok(password.into_iter().collect::<String>());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let mut password: Vec<char> = file_reader::read_lines(path)
             .first()
             .unwrap()
@@ -40,11 +42,11 @@ impl Solve for D11 {
             }
         }
 
-        return password.into_iter().collect::<String>();
+        return Ok(password.into_iter().collect::<String>());
     }
 }
 
-fn valid(password: &Vec<char>) -> bool {
+fn valid(password: &[char]) -> bool {
     if password.contains(&'i') {
         return false;
     }
@@ -55,21 +57,20 @@ fn valid(password: &Vec<char>) -> bool {
         return false;
     }
 
-    if !contains_pairs(&password) {
+    if !contains_pairs(password) {
         return false;
     }
-    if !contains_straight(&password) {
+    if !contains_straight(password) {
         return false;
     }
 
     return true;
 }
 
-fn contains_pairs(password: &Vec<char>) -> bool {
+fn contains_pairs(password: &[char]) -> bool {
     let mut occurrences: HashMap<char, Vec<i32>> = HashMap::new();
 
-    for i in 0..8 {
-        let key = password[i];
+    for (i, &key) in password.iter().enumerate().take(8) {
         occurrences
             .entry(key)
             .and_modify(|x| x.push(i.try_into().unwrap()))
@@ -99,7 +100,7 @@ fn contains_pairs(password: &Vec<char>) -> bool {
     return matches == 0;
 }
 
-fn contains_straight(password: &Vec<char>) -> bool {
+fn contains_straight(password: &[char]) -> bool {
     for i in 0..6 {
         let one = password[i] as u8;
         let two = password[i + 1] as u8;

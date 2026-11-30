@@ -1,23 +1,24 @@
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 use crate::helpers::computer::Computer;
 
 pub struct D19;
 
-impl SolveResult for D19 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2018, 19)]
+impl Solve for D19 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let ans = solve(path, &[0, 0, 0, 0, 0, 0]);
         return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let ans = solve(path, &[1, 0, 0, 0, 0, 0]);
         return Ok(ans.to_string());
     }
 }
 
-fn solve(path: &String, initial: &[i32]) -> i64 {
+fn solve(path: &str, initial: &[i32]) -> i64 {
     let input = file_reader::read_lines(path);
 
     let mut computer = Computer::with_registers(initial);

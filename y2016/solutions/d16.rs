@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D16;
 
+#[solution(2016, 16)]
 impl Solve for D16 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let input = inputs.first().unwrap();
 
@@ -21,7 +23,7 @@ impl Solve for D16 {
         }
 
         let mut checksum: String = a[..272].to_string();
-        while checksum.len() % 2 == 0 {
+        while checksum.len().is_multiple_of(2) {
             let mut temp: String = "".to_string();
             let checksum_chars: Vec<char> = checksum.chars().collect();
             for i in (0..checksum.len() - 1).step_by(2) {
@@ -34,10 +36,10 @@ impl Solve for D16 {
             checksum = temp;
         }
 
-        return checksum;
+        return Ok(checksum);
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let input = inputs.first().unwrap();
 
@@ -55,7 +57,7 @@ impl Solve for D16 {
         }
 
         let mut checksum: String = a[..35651584].to_string();
-        while checksum.len() % 2 == 0 {
+        while checksum.len().is_multiple_of(2) {
             let mut temp: String = "".to_string();
             let checksum_chars: Vec<char> = checksum.chars().collect();
             for i in (0..checksum.len() - 1).step_by(2) {
@@ -68,6 +70,6 @@ impl Solve for D16 {
             checksum = temp;
         }
 
-        return checksum;
+        return Ok(checksum);
     }
 }

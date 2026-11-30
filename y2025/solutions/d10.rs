@@ -1,7 +1,7 @@
 use anyhow::Result;
 use good_lp::*;
 use std::collections::{HashSet, VecDeque};
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D10;
 
@@ -23,7 +23,7 @@ fn parse_line(line: &str) -> Machine {
             let content = &part[1..part.len() - 1];
             indicators = content
                 .chars()
-                .map(|c| if c == '.' { false } else { true })
+                .map(|c| c != '.')
                 .collect();
         } else if part.starts_with('(') && part.ends_with(')') {
             let content = &part[1..part.len() - 1];
@@ -48,8 +48,9 @@ fn parse_line(line: &str) -> Machine {
     }
 }
 
-impl SolveResult for D10 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 10)]
+impl Solve for D10 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut machines: Vec<Machine> = vec![];
@@ -89,12 +90,12 @@ impl SolveResult for D10 {
         return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let machines: Vec<Machine> = input.iter().map(|line| parse_line(line)).collect();
 
-        let sum: usize = machines.iter().map(|machine| solve_joltage(machine)).sum();
+        let sum: usize = machines.iter().map(solve_joltage).sum();
 
         Ok(sum.to_string())
     }
@@ -114,7 +115,7 @@ fn solve_joltage(machine: &Machine) -> usize {
 
         for (button_idx, button) in machine.buttons.iter().enumerate() {
             if button.contains(&indicator_idx) {
-                expr = expr + button_vars[button_idx];
+                expr += button_vars[button_idx];
             }
         }
 

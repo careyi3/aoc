@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D12;
 
+#[solution(2017, 12)]
 impl Solve for D12 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut map: HashMap<i32, HashSet<i32>> = HashMap::new();
         for input in inputs {
@@ -36,10 +38,10 @@ impl Solve for D12 {
 
         walk(&map, &mut visited, 0);
 
-        return visited.len().to_string();
+        return Ok(visited.len().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut map: HashMap<i32, HashSet<i32>> = HashMap::new();
         let mut to_visit: HashSet<i32> = HashSet::new();
@@ -71,19 +73,19 @@ impl Solve for D12 {
 
         let mut group_count = 0;
         let mut next_id = 0;
-        while to_visit.len() > 0 {
+        while !to_visit.is_empty() {
             let mut visited: HashSet<i32> = HashSet::new();
 
             walk_to_visit(&map, &mut visited, &mut to_visit, next_id);
 
             group_count += 1;
 
-            if to_visit.len() > 0 {
-                next_id = to_visit.iter().nth(0).unwrap().clone();
+            if !to_visit.is_empty() {
+                next_id = *to_visit.iter().nth(0).unwrap();
             }
         }
 
-        return group_count.to_string();
+        return Ok(group_count.to_string());
     }
 }
 

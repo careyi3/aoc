@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D03;
 
+#[solution(2016, 3)]
 impl Solve for D03 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut valid = 0;
@@ -21,10 +23,10 @@ impl Solve for D03 {
             }
         }
 
-        return valid.to_string();
+        return Ok(valid.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut valid = 0;
@@ -42,7 +44,7 @@ impl Solve for D03 {
             c.push(sides[2]);
         }
 
-        let sides: Vec<i32> = vec![a, b, c].concat();
+        let sides: Vec<i32> = [a, b, c].concat();
 
         let mut i = 0;
         while i < sides.len() {
@@ -57,6 +59,6 @@ impl Solve for D03 {
             i += 3;
         }
 
-        return valid.to_string();
+        return Ok(valid.to_string());
     }
 }

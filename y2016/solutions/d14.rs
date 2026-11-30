@@ -1,12 +1,14 @@
+use anyhow::Result;
 use fancy_regex::Regex;
 use md5::compute;
 use std::collections::HashMap;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D14;
 
+#[solution(2016, 14)]
 impl Solve for D14 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let secret = input.first().unwrap();
 
@@ -45,9 +47,9 @@ impl Solve for D14 {
         let mut sorted: Vec<&i32> = threes.keys().collect();
         sorted.sort();
         'outer: for id in sorted {
-            let c = threes.get(&id).unwrap();
-            if fives.contains_key(&c) {
-                let five_ids = fives.get(&c).unwrap();
+            let c = threes.get(id).unwrap();
+            if fives.contains_key(c) {
+                let five_ids = fives.get(c).unwrap();
                 for five_id in five_ids {
                     if *five_id > *id && *five_id - *id < 1000 {
                         keys += 1;
@@ -60,10 +62,10 @@ impl Solve for D14 {
             }
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let secret = input.first().unwrap();
 
@@ -100,9 +102,9 @@ impl Solve for D14 {
         let mut sorted: Vec<&i32> = threes.keys().collect();
         sorted.sort();
         'outer: for id in sorted {
-            let c = threes.get(&id).unwrap();
-            if fives.contains_key(&c) {
-                let five_ids = fives.get(&c).unwrap();
+            let c = threes.get(id).unwrap();
+            if fives.contains_key(c) {
+                let five_ids = fives.get(c).unwrap();
                 for five_id in five_ids {
                     if *five_id > *id && *five_id - *id < 1000 {
                         keys += 1;
@@ -115,7 +117,7 @@ impl Solve for D14 {
             }
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }
 

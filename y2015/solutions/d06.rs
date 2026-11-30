@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D06;
 
+#[solution(2015, 6)]
 impl Solve for D06 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let instructions = file_reader::read_lines(path);
 
         let mut state: HashMap<(i32, i32), i32> = HashMap::new();
@@ -24,10 +26,10 @@ impl Solve for D06 {
 
         let count: i32 = state.values().sum();
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let instructions = file_reader::read_lines(path);
 
         let mut state: HashMap<(i32, i32), i32> = HashMap::new();
@@ -46,7 +48,7 @@ impl Solve for D06 {
 
         let sum: i32 = state.values().sum();
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 }
 

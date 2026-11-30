@@ -1,11 +1,12 @@
 use anyhow::Result;
 use std::collections::HashMap;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D02;
 
-impl SolveResult for D02 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 2)]
+impl Solve for D02 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let ranges: Vec<Vec<usize>> = input
@@ -31,7 +32,7 @@ impl SolveResult for D02 {
         return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let ranges: Vec<Vec<usize>> = input

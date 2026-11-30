@@ -1,19 +1,21 @@
+use anyhow::Result;
 use itertools::Itertools;
 use std::collections::VecDeque;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D21;
 
+#[solution(2016, 21)]
 impl Solve for D21 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs: Vec<String> = file_reader::read_lines(path);
         let chars: VecDeque<char> = VecDeque::from(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']);
 
-        return solve(inputs, chars);
+        return Ok(solve(inputs, chars));
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs: Vec<String> = file_reader::read_lines(path);
         let chars: [char; 8] = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
@@ -28,15 +30,15 @@ impl Solve for D21 {
             }
         }
 
-        return ans;
+        return Ok(ans);
     }
 }
 
 fn solve(inputs: Vec<String>, mut chars: VecDeque<char>) -> String {
     for input in inputs {
         let params: Vec<String> = input.split(' ').map(|x| x.to_string()).collect();
-        if params[0] == "swap".to_string() {
-            if params[1] == "position".to_string() {
+        if params[0] == "swap" {
+            if params[1] == "position" {
                 let x: usize = params[2].parse().unwrap();
                 let y: usize = params[5].parse().unwrap();
                 swap_position(&mut chars, x, y);
@@ -45,22 +47,22 @@ fn solve(inputs: Vec<String>, mut chars: VecDeque<char>) -> String {
                 let y = params[5].chars().next().unwrap();
                 swap_letters(&mut chars, x, y);
             }
-        } else if params[0] == "rotate".to_string() {
-            if params[1] == "left".to_string() {
+        } else if params[0] == "rotate" {
+            if params[1] == "left" {
                 let n: usize = params[2].parse().unwrap();
                 rotate_left(&mut chars, n);
-            } else if params[1] == "right".to_string() {
+            } else if params[1] == "right" {
                 let n: usize = params[2].parse().unwrap();
                 rotate_right(&mut chars, n);
             } else {
                 let char = params[6].chars().next().unwrap();
                 rotate_from_position(&mut chars, char);
             }
-        } else if params[0] == "reverse".to_string() {
+        } else if params[0] == "reverse" {
             let x: usize = params[2].parse().unwrap();
             let y: usize = params[4].parse().unwrap();
             reverse_positions(&mut chars, x, y);
-        } else if params[0] == "move".to_string() {
+        } else if params[0] == "move" {
             let x: usize = params[2].parse().unwrap();
             let y: usize = params[5].parse().unwrap();
             move_position(&mut chars, x, y);

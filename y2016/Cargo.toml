@@ -11,11 +11,12 @@ path = "lib.rs"
 
 [dependencies]
 utils = { path = "../utils" }
-macros = { path = "../macros" }
-proc_macros = { path = "../proc_macros" }
+anyhow = "1"
 automod = "1.0"
 md5 = "0.7.0"
 fancy-regex = "0.14.0"
 priority-queue = "2.4.0"
 itertools = "0.8.2"
 inventory = "0.3"
+[lints]
+workspace = true

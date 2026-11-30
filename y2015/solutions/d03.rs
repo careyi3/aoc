@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
 use utils::file_reader::read_lines;
-use utils::harness::Solve;
+use utils::harness::{solution, Solve};
 
 pub struct D03;
 
+#[solution(2015, 3)]
 impl Solve for D03 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let mut x = 0;
         let mut y = 0;
         let mut map = HashMap::from([((0, 0), 1)]);
@@ -19,10 +21,10 @@ impl Solve for D03 {
                 .and_modify(|counter| *counter += 1)
                 .or_insert(1);
         }
-        return map.keys().count().to_string();
+        return Ok(map.keys().count().to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let mut santa_x = 0;
         let mut santa_y = 0;
         let mut robo_santa_x = 0;
@@ -49,7 +51,7 @@ impl Solve for D03 {
                 .and_modify(|counter| *counter += 1)
                 .or_insert(1);
         }
-        return map.keys().count().to_string();
+        return Ok(map.keys().count().to_string());
     }
 }
 

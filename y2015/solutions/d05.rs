@@ -1,12 +1,14 @@
+use anyhow::Result;
 use fancy_regex::Regex;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D05;
 
+#[solution(2015, 5)]
 impl Solve for D05 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut sum = 0;
@@ -54,10 +56,10 @@ impl Solve for D05 {
             }
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let match_1 = Regex::new(r"(..).*\1").unwrap();
@@ -70,6 +72,6 @@ impl Solve for D05 {
             }
         }
 
-        return sum.to_string();
+        return Ok(sum.to_string());
     }
 }

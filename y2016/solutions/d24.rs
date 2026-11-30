@@ -1,14 +1,16 @@
+use anyhow::Result;
 use itertools::Itertools;
 use priority_queue::PriorityQueue;
 use std::cmp::Reverse;
 use std::collections::HashMap;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D24;
 
+#[solution(2016, 24)]
 impl Solve for D24 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let lines = file_reader::read_lines(path);
 
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
@@ -62,10 +64,10 @@ impl Solve for D24 {
             }
         }
 
-        return shortest.to_string();
+        return Ok(shortest.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let lines = file_reader::read_lines(path);
 
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
@@ -121,33 +123,26 @@ impl Solve for D24 {
             }
         }
 
-        return shortest.to_string();
+        return Ok(shortest.to_string());
     }
 }
 
 fn shortest_path(map: &HashMap<(i32, i32), char>, finish: (i32, i32), x: i32, y: i32) -> i32 {
-    let mut pq = seed_pq(&map, x, y);
+    let mut pq = seed_pq(map, x, y);
 
     let mut dist_num;
     let mut points: HashMap<(i32, i32), i32> = HashMap::new();
-    while x != finish.0 || y != finish.1 {
-        if pq.is_empty() {
-            break;
-        }
-        let ((x, y), dist) = pq.pop().unwrap();
+    while let Some(((x, y), dist)) = pq.pop() {
         dist_num = dist.0;
         points.insert((x, y), dist.0);
         for dir in [[1, 0], [-1, 0], [0, 1], [0, -1]] {
             let next_x = x + dir[0];
             let next_y = y + dir[1];
             let item = pq.get(&(next_x, next_y));
-            match item {
-                Some(item) => {
-                    if dist_num + 1 < item.1 .0 {
-                        pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
-                    }
+            if let Some(item) = item {
+                if dist_num + 1 < item.1 .0 {
+                    pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
                 }
-                None => {}
             }
         }
     }

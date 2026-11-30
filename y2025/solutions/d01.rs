@@ -1,10 +1,11 @@
 use anyhow::Result;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D01;
 
-impl SolveResult for D01 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 1)]
+impl Solve for D01 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut num = 50;
@@ -28,7 +29,7 @@ impl SolveResult for D01 {
         return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut count = 0;

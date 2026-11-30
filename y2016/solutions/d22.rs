@@ -1,13 +1,15 @@
+use anyhow::Result;
 use std::collections::HashMap;
 
 use fancy_regex::Regex;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D22;
 
+#[solution(2016, 22)]
 impl Solve for D22 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let reg = Regex::new(r"x(\d+)-y(\d+)").unwrap();
 
@@ -21,7 +23,7 @@ impl Solve for D22 {
             let params: Vec<String> = input
                 .split(' ')
                 .map(|x| x.to_string())
-                .filter(|x| x.len() != 0)
+                .filter(|x| !x.is_empty())
                 .collect();
 
             let node_param = params[0].clone();
@@ -53,10 +55,10 @@ impl Solve for D22 {
             }
         }
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let reg = Regex::new(r"x(\d+)-y(\d+)").unwrap();
 
@@ -70,7 +72,7 @@ impl Solve for D22 {
             let params: Vec<String> = input
                 .split(' ')
                 .map(|x| x.to_string())
-                .filter(|x| x.len() != 0)
+                .filter(|x| !x.is_empty())
                 .collect();
 
             let node_param = params[0].clone();
@@ -119,9 +121,9 @@ impl Solve for D22 {
                     print!("{}", cells[&(x, y)]);
                 }
             }
-            println!("");
+            println!();
         }
 
-        return "179".to_string();
+        return Ok("179".to_string());
     }
 }

@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::{HashSet, VecDeque};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D19;
 
+#[solution(2016, 19)]
 impl Solve for D19 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let input: i32 = inputs.first().unwrap().parse().unwrap();
 
@@ -19,7 +21,7 @@ impl Solve for D19 {
             let mut keys: Vec<i32> = participants_clone.drain().collect();
             keys.sort();
             for (i, key) in keys.iter().enumerate() {
-                if keys.len() % 2 != 0 {
+                if !keys.len().is_multiple_of(2) {
                     if i % 2 != 0 || i == 0 {
                         participants.remove(key);
                     }
@@ -33,10 +35,10 @@ impl Solve for D19 {
 
         let ans: i32 = participants.drain().collect::<Vec<i32>>()[0];
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let input: i32 = inputs.first().unwrap().parse().unwrap();
 
@@ -51,7 +53,7 @@ impl Solve for D19 {
         }
 
         loop {
-            if (left.len() == 0 && right.len() == 1) || (left.len() == 1 && right.len() == 0) {
+            if (left.is_empty() && right.len() == 1) || (left.len() == 1 && right.is_empty()) {
                 break;
             }
             if right.len() > left.len() {
@@ -79,6 +81,6 @@ impl Solve for D19 {
             right.pop_front().unwrap()
         };
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }

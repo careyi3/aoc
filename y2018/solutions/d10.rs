@@ -1,11 +1,13 @@
+use anyhow::Result;
 use fancy_regex::Regex;
-use std::{collections::HashSet, i32};
-use utils::{file_reader, harness::Solve};
+use std::collections::HashSet;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D10;
 
+#[solution(2018, 10)]
 impl Solve for D10 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut points: Vec<(i32, i32, i32, i32)> = vec![];
@@ -55,15 +57,15 @@ impl Solve for D10 {
                     }
                     println!("{}", xs);
                 }
-                println!("");
+                println!();
             }
             i += 1;
         }
 
-        return (iters + 1).to_string();
+        return Ok((iters + 1).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut points: Vec<(i32, i32, i32, i32)> = vec![];
@@ -113,12 +115,12 @@ impl Solve for D10 {
                     }
                     println!("{}", xs);
                 }
-                println!("");
+                println!();
             }
             i += 1;
         }
 
-        return (iters + 1).to_string();
+        return Ok((iters + 1).to_string());
     }
 }
 

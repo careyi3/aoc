@@ -1,12 +1,14 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 
 use itertools::Itertools;
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D06;
 
+#[solution(2017, 6)]
 impl Solve for D06 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let initial_blocks: Vec<i32> = input
             .first()
@@ -60,10 +62,10 @@ impl Solve for D06 {
             cycles += 1;
         }
 
-        return cycles.to_string();
+        return Ok(cycles.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let initial_blocks: Vec<i32> = input
             .first()
@@ -98,13 +100,11 @@ impl Solve for D06 {
             }
 
             let hash = hash_memory(&memory);
-            if history.contains_key(&hash) {
-                let last = history[&hash];
+            if let Some(last) = history.get(&hash) {
                 ans = cycles - last;
                 break;
-            } else {
-                history.insert(hash, cycles);
             }
+            history.insert(hash, cycles);
 
             max = 0;
             max_idx = 0;
@@ -119,7 +119,7 @@ impl Solve for D06 {
             cycles += 1;
         }
 
-        return ans.to_string();
+        return Ok(ans.to_string());
     }
 }
 

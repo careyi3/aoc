@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D07;
 
+#[solution(2018, 7)]
 impl Solve for D07 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut map: HashMap<String, Vec<String>> = HashMap::new();
         let mut deps: HashMap<String, Vec<String>> = HashMap::new();
@@ -29,14 +31,13 @@ impl Solve for D07 {
         }
 
         let mut available = froms
-            .difference(&tos)
-            .map(|x| x.clone())
+            .difference(&tos).cloned()
             .collect::<Vec<String>>();
         available.sort();
         available.reverse();
         let mut path = "".to_string();
-        while available.len() > 0 {
-            let i = available.pop().unwrap();
+        while let Some(i) = available.pop() {
+            
             to_do.remove(&i);
             path.push_str(&i);
             if map.contains_key(&i) {
@@ -56,10 +57,10 @@ impl Solve for D07 {
             available.reverse();
         }
 
-        return path;
+        return Ok(path);
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut map: HashMap<String, Vec<String>> = HashMap::new();
         let mut deps: HashMap<String, Vec<String>> = HashMap::new();
@@ -83,8 +84,7 @@ impl Solve for D07 {
         }
 
         let mut available = froms
-            .difference(&tos)
-            .map(|x| x.clone())
+            .difference(&tos).cloned()
             .collect::<Vec<String>>();
         available.sort();
         available.reverse();
@@ -93,7 +93,7 @@ impl Solve for D07 {
 
         let mut path = "".to_string();
         let mut tick = 0;
-        while available.len() > 0 {
+        while !available.is_empty() {
             for i in available.clone() {
                 if workers.contains_key(&i) {
                     if workers[&i] > 1 {
@@ -134,6 +134,6 @@ impl Solve for D07 {
             tick += 1;
         }
 
-        return (tick - 1).to_string();
+        return Ok((tick - 1).to_string());
     }
 }

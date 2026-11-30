@@ -1,0 +1,19 @@
+[package]
+name = "y{{year}}"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ian Carey"]
+description = "Advent of Code {{year}}"
+
+[lib]
+name = "y{{year}}"
+path = "lib.rs"
+
+[dependencies]
+utils = { path = "../utils" }
+anyhow = "1"
+automod = "1.0"
+itertools = "0.14.0"
+
+[lints]
+workspace = true

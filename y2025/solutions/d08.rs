@@ -2,12 +2,13 @@ use anyhow::Result;
 use itertools::Itertools;
 use std::cmp::Ordering;
 use std::collections::HashSet;
-use utils::{file_reader, harness::SolveResult};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D08;
 
-impl SolveResult for D08 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2025, 8)]
+impl Solve for D08 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let mut points: Vec<(i64, i64, i64)> = vec![];
         for line in file_reader::lines_iter(path)? {
             let nums: Vec<i64> = line?
@@ -48,7 +49,7 @@ impl SolveResult for D08 {
         return Ok(ans.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let mut points: Vec<(i64, i64, i64)> = vec![];
         for line in file_reader::lines_iter(path)? {
             let nums: Vec<i64> = line?
@@ -89,7 +90,7 @@ impl SolveResult for D08 {
     }
 }
 
-fn euc_dist(a: &Vec<&(i64, i64, i64)>, b: &Vec<&(i64, i64, i64)>) -> Ordering {
+fn euc_dist(a: &[&(i64, i64, i64)], b: &[&(i64, i64, i64)]) -> Ordering {
     let a_x1 = a[0].0;
     let a_y1 = a[0].1;
     let a_z1 = a[0].2;
@@ -189,6 +190,6 @@ fn combine_circuits(circuits: Vec<HashSet<(i64, i64, i64)>>) -> Vec<HashSet<(i64
         combined = new_combined;
     }
 
-    combined.sort_by(|a, b| b.len().cmp(&a.len()));
+    combined.sort_by_key(|b| std::cmp::Reverse(b.len()));
     combined
 }

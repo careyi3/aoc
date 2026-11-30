@@ -1,11 +1,13 @@
+use anyhow::Result;
 use std::collections::VecDeque;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D08;
 
+#[solution(2018, 8)]
 impl Solve for D08 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut nums: VecDeque<i32> = input[0]
@@ -13,10 +15,10 @@ impl Solve for D08 {
             .map(|x| x.parse::<i32>().unwrap())
             .collect();
 
-        return walk(&mut nums).to_string();
+        return Ok(walk(&mut nums).to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         let mut nums: VecDeque<i32> = input[0]
@@ -24,7 +26,7 @@ impl Solve for D08 {
             .map(|x| x.parse::<i32>().unwrap())
             .collect();
 
-        return walk_with_indexs(&mut nums).to_string();
+        return Ok(walk_with_indexs(&mut nums).to_string());
     }
 }
 

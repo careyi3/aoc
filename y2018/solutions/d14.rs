@@ -1,13 +1,15 @@
+use anyhow::Result;
 use std::collections::VecDeque;
 
 use itertools::Itertools;
 
-use utils::{file_reader, harness::Solve};
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D14;
 
+#[solution(2018, 14)]
 impl Solve for D14 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let num: usize = input.first().unwrap().parse().unwrap();
 
@@ -32,10 +34,10 @@ impl Solve for D14 {
 
         let digits = &scores[num..num + 10];
 
-        return digits.iter().join("");
+        return Ok(digits.iter().join(""));
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let num: usize = input.first().unwrap().parse().unwrap();
 
@@ -76,6 +78,6 @@ impl Solve for D14 {
             elf2 = (elf2 + (scores[elf2] + 1) as usize) % scores.len();
         }
 
-        return (scores.len() - pattern.len()).to_string();
+        return Ok((scores.len() - pattern.len()).to_string());
     }
 }

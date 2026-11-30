@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D16;
 
+#[solution(2017, 16)]
 impl Solve for D16 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         //let mut programs = ['a', 'b', 'c', 'd', 'e'];
         let mut programs = [
@@ -23,10 +25,10 @@ impl Solve for D16 {
             execute(command, params, &mut programs)
         }
 
-        return programs.iter().collect();
+        return Ok(programs.iter().collect());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_line(path);
         //let mut programs = ['a', 'b', 'c', 'd', 'e'];
         let mut programs = [
@@ -53,7 +55,7 @@ impl Solve for D16 {
 
         let ans = &patterns[(1000000000 % 42) - 1];
 
-        return ans.clone();
+        return Ok(ans.clone());
     }
 }
 

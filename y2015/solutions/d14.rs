@@ -1,9 +1,11 @@
-use utils::{file_reader, harness::Solve};
+use anyhow::Result;
+use utils::{file_reader, harness::{solution, Solve}};
 
 pub struct D14;
 
+#[solution(2015, 14)]
 impl Solve for D14 {
-    fn part1(_input: String, path: &String) -> String {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
 
         let mut largest = 0;
@@ -18,10 +20,10 @@ impl Solve for D14 {
             }
         }
 
-        return largest.to_string();
+        return Ok(largest.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> String {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let inputs = file_reader::read_lines(path);
         let mut scores = [0, 0, 0, 0, 0, 0, 0, 0, 0];
         for t in 1..=2503 {
@@ -42,7 +44,7 @@ impl Solve for D14 {
             }
         }
 
-        return scores.iter().max().unwrap().to_string();
+        return Ok(scores.iter().max().unwrap().to_string());
     }
 }
 

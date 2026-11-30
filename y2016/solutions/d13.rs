@@ -1,68 +1,52 @@
+use anyhow::Result;
 use priority_queue::PriorityQueue;
 use std::cmp::Reverse;
 use std::collections::HashMap;
-use utils::harness::Solve;
+use utils::harness::{solution, Solve};
 
 pub struct D13;
 
+#[solution(2016, 13)]
 impl Solve for D13 {
-    fn part1(_input: String, _path: &String) -> String {
+    fn part1(_input: String, _path: &str) -> Result<String> {
         let mut points: HashMap<(i32, i32), i32> = HashMap::new();
 
         let mut pq = seed_pq();
 
-        let x = 1;
-        let y = 1;
-        while x != 31 && y != 39 {
-            if pq.is_empty() {
-                break;
-            }
-            let ((x, y), dist) = pq.pop().unwrap();
+        while let Some(((x, y), dist)) = pq.pop() {
             let dist_num = dist.0;
             points.insert((x, y), dist.0);
             for dir in [[1, 0], [-1, 0], [0, 1], [0, -1]] {
                 let next_x = x + dir[0];
                 let next_y = y + dir[1];
                 let item = pq.get(&(next_x, next_y));
-                match item {
-                    Some(item) => {
-                        if dist_num + 1 < item.1 .0 {
-                            pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
-                        }
+                if let Some(item) = item {
+                    if dist_num + 1 < item.1 .0 {
+                        pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
                     }
-                    None => {}
                 }
             }
         }
 
-        return points[&(31, 39)].to_string();
+        return Ok(points[&(31, 39)].to_string());
     }
 
-    fn part2(_input: String, _path: &String) -> String {
+    fn part2(_input: String, _path: &str) -> Result<String> {
         let mut points: HashMap<(i32, i32), i32> = HashMap::new();
 
         let mut pq = seed_pq();
 
-        let x = 1;
-        let y = 1;
-        while x != 31 && y != 39 {
-            if pq.is_empty() {
-                break;
-            }
-            let ((x, y), dist) = pq.pop().unwrap();
+        while let Some(((x, y), dist)) = pq.pop() {
             let dist_num = dist.0;
             points.insert((x, y), dist.0);
             for dir in [[1, 0], [-1, 0], [0, 1], [0, -1]] {
                 let next_x = x + dir[0];
                 let next_y = y + dir[1];
                 let item = pq.get(&(next_x, next_y));
-                match item {
-                    Some(item) => {
-                        if dist_num + 1 < item.1 .0 {
-                            pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
-                        }
+                if let Some(item) = item {
+                    if dist_num + 1 < item.1 .0 {
+                        pq.change_priority(&(next_x, next_y), Reverse(dist_num + 1));
                     }
-                    None => {}
                 }
             }
         }
@@ -74,7 +58,7 @@ impl Solve for D13 {
             }
         }
 
-        return count.to_string();
+        return Ok(count.to_string());
     }
 }
 

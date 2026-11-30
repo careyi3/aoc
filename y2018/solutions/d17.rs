@@ -1,13 +1,16 @@
 use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 use utils::{
-    annimations::save_annimation_data, annimations::Frame, file_reader, harness::SolveResult,
+    animations::{self, Grid, Recorder},
+    file_reader,
+    harness::{solution, Solve},
 };
 
 pub struct D17;
 
-impl SolveResult for D17 {
-    fn part1(_input: String, path: &String) -> Result<String> {
+#[solution(2018, 17)]
+impl Solve for D17 {
+    fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
         let mut map: HashMap<(i32, i32), char> = HashMap::new();
 
@@ -35,27 +38,18 @@ impl SolveResult for D17 {
         }
 
         let mut visited: HashSet<(i32, i32)> = HashSet::new();
-        let mut frames: Vec<Frame> = vec![];
-        let mut step = 0;
+        let mut anim = Animation::new(&map, x_min, x_max, y_max);
 
         walk(
             &mut map,
             &mut visited,
-            &mut frames,
-            &mut step,
-            (x_min, y_min),
+            &mut anim,
             (x_max, y_max),
             500,
             0,
         );
 
-        save_annimation_data(
-            "2028_day_17".to_string(),
-            200 as usize,
-            200 as usize,
-            frames,
-            250.0,
-        );
+        animations::save(anim.rec, "2018_day_17");
 
         let mut count = 0;
         for y in y_min..=y_max {
@@ -69,14 +63,14 @@ impl SolveResult for D17 {
         return Ok(count.to_string());
     }
 
-    fn part2(_input: String, path: &String) -> Result<String> {
+    fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
         return Ok(input.first().unwrap().to_string());
     }
 }
 
-fn parse_line(line: &String) -> Result<Vec<(i32, i32)>> {
+fn parse_line(line: &str) -> Result<Vec<(i32, i32)>> {
     let split = line.split(", ").collect::<Vec<&str>>();
     let point = split[0].split("=").collect::<Vec<&str>>();
     let range = split[1].split("=").collect::<Vec<&str>>();
@@ -104,49 +98,53 @@ fn parse_line(line: &String) -> Result<Vec<(i32, i32)>> {
     Ok(points)
 }
 
-fn generate_frame(
-    map: &HashMap<(i32, i32), char>,
-    visited: &HashSet<(i32, i32)>,
-    width: i32,
-    height: i32,
-    current: (i32, i32),
-    step: usize,
-) -> Frame {
-    let mut grid: Vec<Vec<u8>> = vec![];
-    for y in current.1 - (width / 2)..current.1 + (width / 2) {
-        let mut line = vec![];
-        for x in current.0 - (height / 2)..current.0 + (height / 2) {
-            if map.contains_key(&(x, y)) {
-                if map[&(x, y)] == '#' {
-                    line.push(1);
-                } else {
-                    line.push(4);
-                }
-                continue;
-            }
-            if visited.contains(&(x, y)) {
-                line.push(5);
-                continue;
-            }
-            line.push(0);
+const MARGIN: i32 = 2;
+
+struct Animation {
+    rec: Recorder,
+    grid: Grid,
+    x_offset: i32,
+}
+
+impl Animation {
+    fn new(map: &HashMap<(i32, i32), char>, x_min: i32, x_max: i32, y_max: i32) -> Self {
+        let x_offset = x_min - MARGIN;
+        let mut rec = Recorder::new("2018 Day 17");
+        rec.frame_delay(250.0);
+        let grid = rec.grid(
+            "ground",
+            (x_max - x_min + 1 + 2 * MARGIN) as usize,
+            (y_max + 1) as usize,
+        );
+        rec.state(grid, "clay", "#8b5a2b")
+            .state(grid, "flowing", "#7ec8e3")
+            .state(grid, "settled", "#1f4fd1");
+        rec.set_all(grid, map.keys().map(|(x, y)| (x - x_offset, *y)), "clay");
+        Self {
+            rec,
+            grid,
+            x_offset,
         }
-        grid.push(line);
     }
-    let highlighted = vec![(current.0 as usize, current.1 as usize)];
-    return Frame {
-        step,
-        message: format!("Iteration: {}", step),
-        grid,
-        highlighted,
-    };
+
+    fn visit(&mut self, x: i32, y: i32) {
+        let at = (x - self.x_offset, y);
+        self.rec.set(self.grid, at, "flowing");
+        self.rec.marker(self.grid, "water", at);
+        self.rec.camera(self.grid, at, 8.0);
+        let step = self.rec.frames();
+        self.rec.frame(format!("Iteration: {}", step));
+    }
+
+    fn settle(&mut self, x: i32, y: i32) {
+        self.rec.set(self.grid, (x - self.x_offset, y), "settled");
+    }
 }
 
 fn walk(
     map: &mut HashMap<(i32, i32), char>,
     visited: &mut HashSet<(i32, i32)>,
-    frames: &mut Vec<Frame>,
-    step: &mut usize,
-    min: (i32, i32),
+    anim: &mut Animation,
     max: (i32, i32),
     x: i32,
     y: i32,
@@ -158,19 +156,18 @@ fn walk(
         return;
     }
     visited.insert((x, y));
-    let frame = generate_frame(map, visited, 200, 200, (x, y), *step);
-    *step += 1;
-    frames.push(frame);
+    anim.visit(x, y);
     for (idx, (xp, yp)) in [(0, 1), (-1, 0), (1, 0)].iter().enumerate() {
         if idx > 0 {
             if map.contains_key(&(x + xp, y + 1)) || map.contains_key(&(x, y + 1)) {
-                walk(map, visited, frames, step, min, max, x + xp, y + yp);
+                walk(map, visited, anim, max, x + xp, y + yp);
             }
         } else {
-            walk(map, visited, frames, step, min, max, x + xp, y + yp);
+            walk(map, visited, anim, max, x + xp, y + yp);
         }
         if inside_basin(map, x, y) {
             map.insert((x, y), '~');
+            anim.settle(x, y);
         }
     }
 }
