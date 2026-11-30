@@ -33,19 +33,15 @@ impl Solve for D03 {
         for (i, instruction) in read_lines(path).first().unwrap().chars().enumerate() {
             let dir = dir(instruction);
 
-            let x_position;
-            let y_position;
-            if i % 2 == 0 {
+            let (x_position, y_position) = if i % 2 == 0 {
                 robo_santa_x += dir[0];
                 robo_santa_y += dir[1];
-                x_position = robo_santa_x;
-                y_position = robo_santa_y;
+                (robo_santa_x, robo_santa_y)
             } else {
                 santa_x += dir[0];
                 santa_y += dir[1];
-                x_position = santa_x;
-                y_position = santa_y;
-            }
+                (santa_x, santa_y)
+            };
 
             map.entry((x_position, y_position))
                 .and_modify(|counter| *counter += 1)

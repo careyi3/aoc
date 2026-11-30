@@ -14,7 +14,6 @@ utils = { path = "../utils" }
 anyhow = "1"
 automod = "1.0"
 itertools = "0.14.0"
-rand = "0.8"
 good_lp = { version = "1.7", features = ["highs"], default-features = false }
 
 [lints]
