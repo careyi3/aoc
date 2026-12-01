@@ -1,7 +1,7 @@
 use std::time::Instant;
 
 pub use inventory;
-pub use proc_macros::solution;
+pub use proc_macros::{animation, solution};
 
 pub trait Solve {
     fn part1(input: String, path: &str) -> anyhow::Result<String>;
@@ -18,16 +18,32 @@ pub trait Solve {
     }
 }
 
-pub struct Solution {
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Solution,
+    Animation,
+}
+
+impl std::fmt::Display for Kind {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(match self {
+            Kind::Solution => "solution",
+            Kind::Animation => "animation",
+        })
+    }
+}
+
+pub struct Registration {
+    pub kind: Kind,
     pub year: i32,
     pub day: u32,
     pub solve: fn(i32, String, String) -> anyhow::Result<String>,
 }
 
-inventory::collect!(Solution);
+inventory::collect!(Registration);
 
-pub fn find_solution(year: i32, day: u32) -> Option<&'static Solution> {
-    inventory::iter::<Solution>
+pub fn find(kind: Kind, year: i32, day: u32) -> Option<&'static Registration> {
+    inventory::iter::<Registration>
         .into_iter()
-        .find(|solution| solution.year == year && solution.day == day)
+        .find(|entry| entry.kind == kind && entry.year == year && entry.day == day)
 }

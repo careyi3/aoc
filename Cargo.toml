@@ -18,6 +18,9 @@ y2026 = {path = "./y2026"}
 utils = {path = "./utils"}
 inventory = "0.3"
 
+[features]
+animate = ["utils/animate", "y2018/animate", "y2025/animate", "y2026/animate"]
+
 [workspace]
 members = ["scaffold"]
 

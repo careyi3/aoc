@@ -1,7 +1,7 @@
 use std::env;
 use std::process;
 
-use utils::harness::find_solution;
+use utils::harness::{find, Kind};
 
 extern crate y2015;
 extern crate y2016;
@@ -14,12 +14,17 @@ fn main() {
     let (year, day, part, input) = parse_args();
     let path = format!("./inputs/{}/{:02}/{}", year, day, input);
 
-    let solution = find_solution(year, day).unwrap_or_else(|| {
-        eprintln!("error: no solution registered for {} day {:02}", year, day);
+    let kind = if cfg!(feature = "animate") && utils::env_flag("AOC_ANIMATE") {
+        Kind::Animation
+    } else {
+        Kind::Solution
+    };
+    let entry = find(kind, year, day).unwrap_or_else(|| {
+        eprintln!("error: no {} registered for {} day {:02}", kind, year, day);
         process::exit(1);
     });
 
-    match (solution.solve)(part, input, path) {
+    match (entry.solve)(part, input, path) {
         Ok(answer) => println!("Answer:\t{}", answer),
         Err(error) => {
             eprintln!("error: {:#}", error);

@@ -14,5 +14,8 @@ utils = { path = "../utils" }
 anyhow = "1"
 automod = "1.0"
 
+[features]
+animate = ["utils/animate"]
+
 [lints]
 workspace = true

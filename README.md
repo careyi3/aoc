@@ -10,6 +10,8 @@ Commands are wrapped with [just](https://github.com/casey/just). Run `just` to l
 | --- | --- |
 | `just run {year} {day} {part} [input]` | Build in release mode and run a solution (`input` defaults to `input`) |
 | `just sample {year} {day} {part}` | Same as `run`, against the `sample` input |
+| `just debug {year} {day} {part} [input]` | Same as `run`, with `AOC_DEBUG=1` so `debug!` output is printed |
+| `just animate {year} {day} {part} [input]` | Run the day's animation instead of its solution (built with the `animate` feature and `AOC_ANIMATE=1`), writing a recording to `./animations` and printing the solution's answer |
 | `just new {year} {day}` | Scaffold a solution file and input files for a day. If the year doesn't exist yet, its crate is created and wired in too |
 | `just view [name]` | Open an animation from `./animations` in [celluloid](https://github.com/careyi3/celluloid) (or browse the folder) |
 | `just build` / `check` / `fmt` | The usual cargo commands |

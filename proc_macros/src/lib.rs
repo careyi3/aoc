@@ -10,20 +10,25 @@ pub fn solution(args: TokenStream, item: TokenStream) -> TokenStream {
     let args = parse_macro_input!(args with Args::parse_terminated);
     let item = parse_macro_input!(item as ItemImpl);
 
-    expand(&args, &item)
+    expand(quote!(Solution), &args, &item)
         .unwrap_or_else(Error::into_compile_error)
         .into()
 }
 
-fn expand(args: &Args, item: &ItemImpl) -> syn::Result<TokenStream2> {
+#[proc_macro_attribute]
+pub fn animation(args: TokenStream, item: TokenStream) -> TokenStream {
+    let args = parse_macro_input!(args with Args::parse_terminated);
+    let item = parse_macro_input!(item as ItemImpl);
+
+    expand(quote!(Animation), &args, &item)
+        .unwrap_or_else(Error::into_compile_error)
+        .into()
+}
+
+fn expand(kind: TokenStream2, args: &Args, item: &ItemImpl) -> syn::Result<TokenStream2> {
     let (year, day) = match args.iter().collect::<Vec<_>>()[..] {
         [year, day] => (year, day),
-        _ => {
-            return Err(Error::new(
-                Span::call_site(),
-                "expected #[solution(year, day)]",
-            ))
-        }
+        _ => return Err(Error::new(Span::call_site(), "expected (year, day)")),
     };
 
     let year_value: i32 = year.base10_parse()?;
@@ -40,7 +45,8 @@ fn expand(args: &Args, item: &ItemImpl) -> syn::Result<TokenStream2> {
         #item
 
         ::utils::harness::inventory::submit! {
-            ::utils::harness::Solution {
+            ::utils::harness::Registration {
+                kind: ::utils::harness::Kind::#kind,
                 year: #year_value,
                 day: #day_value,
                 solve: <#ty as ::utils::harness::Solve>::solve,

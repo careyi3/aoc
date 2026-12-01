@@ -2,7 +2,6 @@ use std::collections::HashMap;
 
 use anyhow::Result;
 use utils::{
-    animations::{self, Grid, Recorder},
     cycle_detection::{digest_map, CycleDetector},
     file_reader,
     harness::{solution, Solve},
@@ -33,8 +32,6 @@ impl Solve for D18 {
                 map.insert((x as i32, y as i32), char);
             }
         }
-
-        let (mut rec, grid) = recorder(&input);
 
         let mut i = 0;
         while i < 1000 {
@@ -70,7 +67,6 @@ impl Solve for D18 {
             }
 
             map = new_map;
-            draw(&mut rec, grid, &map, i);
             i += 1;
         }
 
@@ -84,8 +80,6 @@ impl Solve for D18 {
                 _ => {}
             }
         }
-
-        animations::save(rec, "2018_day_18");
 
         return Ok((forest * lumberyard).to_string());
     }
@@ -101,10 +95,7 @@ impl Solve for D18 {
             }
         }
 
-        let (mut rec, grid) = recorder(&input);
-
         let mut cycle_detector = CycleDetector::<u64, i32>::new();
-        let mut i = 0;
         while !cycle_detector.cycle_detected {
             let mut new_map: HashMap<(i32, i32), char> = HashMap::new();
 
@@ -138,7 +129,6 @@ impl Solve for D18 {
             }
 
             map = new_map;
-            draw(&mut rec, grid, &map, i);
 
             let mut forest = 0;
             let mut lumberyard = 0;
@@ -155,16 +145,13 @@ impl Solve for D18 {
             let digest = digest_map(&map);
 
             cycle_detector.push(digest, val);
-            i += 1;
         }
 
-        rec.frame_delay(150.0);
-        animations::save(rec, "2018_day_18");
         return Ok(cycle_detector.get(1000000000).to_string());
     }
 }
 
-fn get_neighbours(x: i32, y: i32, map: &HashMap<(i32, i32), char>) -> (i32, i32, i32) {
+pub fn get_neighbours(x: i32, y: i32, map: &HashMap<(i32, i32), char>) -> (i32, i32, i32) {
     let mut open = 0;
     let mut trees = 0;
     let mut yard = 0;
@@ -179,22 +166,4 @@ fn get_neighbours(x: i32, y: i32, map: &HashMap<(i32, i32), char>) -> (i32, i32,
     }
 
     return (open, trees, yard);
-}
-
-fn recorder(input: &[String]) -> (Recorder, Grid) {
-    let mut rec = Recorder::new("2018 Day 18");
-    rec.frame_delay(250.0);
-    let grid = rec.grid("area", input[0].len(), input.len());
-    rec.state(grid, "trees", "#2e8b57")
-        .state(grid, "lumberyard", "#8b5a2b");
-    (rec, grid)
-}
-
-fn draw(rec: &mut Recorder, grid: Grid, map: &HashMap<(i32, i32), char>, step: usize) {
-    rec.redraw(grid, |x, y| match map.get(&(x as i32, y as i32)) {
-        Some('|') => "trees",
-        Some('#') => "lumberyard",
-        _ => "empty",
-    });
-    rec.frame(format!("Iteration: {}", step));
 }

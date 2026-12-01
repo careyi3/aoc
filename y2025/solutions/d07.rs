@@ -1,7 +1,6 @@
 use anyhow::Result;
 use std::collections::{HashMap, HashSet};
 use utils::{
-    animations::{self, Grid, Recorder},
     file_reader,
     harness::{solution, Solve},
 };
@@ -23,30 +22,9 @@ impl Solve for D07 {
             }
         }
 
-        let mut rec = Recorder::new("2025 Day 7");
-        rec.frame_delay(200.0);
-        let grid = rec.grid("manifold", input[0].len(), input.len());
-        rec.state(grid, "splitter", "#00ff00")
-            .state(grid, "beam", "#ffff00");
-        rec.set_all(
-            grid,
-            map.iter().filter(|(_, c)| **c == '^').map(|(p, _)| *p),
-            "splitter",
-        );
-
         let mut splits: HashSet<(i32, i32)> = HashSet::new();
         let mut visited: Vec<(i32, i32)> = vec![];
-        walk(
-            &map,
-            start.0,
-            start.1,
-            &mut splits,
-            &mut visited,
-            &mut rec,
-            grid,
-        );
-
-        animations::save(rec, "2025_day_7");
+        walk(&map, start.0, start.1, &mut splits, &mut visited);
 
         return Ok(splits.len().to_string());
     }
@@ -77,23 +55,17 @@ fn walk(
     y: i32,
     splits: &mut HashSet<(i32, i32)>,
     visited: &mut Vec<(i32, i32)>,
-    rec: &mut Recorder,
-    grid: Grid,
 ) {
     if !map.contains_key(&(x, y)) || splits.contains(&(x, y)) || visited.contains(&(x, y)) {
         return;
     }
     visited.push((x, y));
-    rec.set(grid, (x, y), "beam");
-    rec.marker(grid, "head", (x, y));
-    rec.var("splits", splits.len());
-    rec.frame(format!("Iteration: {}", visited.len()));
     if map[&(x, y)] != '^' {
-        walk(map, x, y + 1, splits, visited, rec, grid);
+        walk(map, x, y + 1, splits, visited);
     } else {
         splits.insert((x, y));
-        walk(map, x - 1, y + 1, splits, visited, rec, grid);
-        walk(map, x + 1, y + 1, splits, visited, rec, grid);
+        walk(map, x - 1, y + 1, splits, visited);
+        walk(map, x + 1, y + 1, splits, visited);
     }
 }
 

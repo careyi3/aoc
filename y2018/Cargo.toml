@@ -19,5 +19,8 @@ fancy-regex = "0.14.0"
 chrono = "0.4"
 priority-queue = "2.4.0"
 
+[features]
+animate = ["utils/animate"]
+
 [lints]
 workspace = true

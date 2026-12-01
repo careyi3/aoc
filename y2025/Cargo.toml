@@ -16,5 +16,8 @@ automod = "1.0"
 itertools = "0.14.0"
 good_lp = { version = "1.7", features = ["highs"], default-features = false }
 
+[features]
+animate = ["utils/animate"]
+
 [lints]
 workspace = true
