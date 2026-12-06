@@ -260,7 +260,7 @@ fn process(command: Command, input: Vec<i32>) -> Vec<i32> {
         Op::BackSpace => {
             output = input;
             output.pop();
-            if output.len() == 0 {
+            if output.is_empty() {
                 output.push(0);
             }
         }

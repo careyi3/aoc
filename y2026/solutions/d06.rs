@@ -149,7 +149,7 @@ fn walk(
     map.insert(id.clone(), coords);
 
     match neighbour_unvisited_connections(connections, map, &id, &prev).first() {
-        Some((nid, i)) => {
+        Some((nid, _i)) => {
             let new_coords = (coords.0 + DIRS[new_dir].0, coords.1 + DIRS[new_dir].1);
             walk(
                 connections,

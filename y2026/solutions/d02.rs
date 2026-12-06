@@ -38,8 +38,8 @@ impl Solve for D02 {
         let lookup = HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
 
         let waypoints = Waypoints {
-            lookup: lookup,
-            program: program,
+            lookup,
+            program,
             current: 'r',
         };
 
