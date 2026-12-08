@@ -52,25 +52,14 @@ impl Solve for D08 {
         let mut ans = "".to_string();
 
         for p in 0..password_length {
-            let mut n = 0;
-            let mut len = seed.len();
-            while len <= 100000000000000 + password_start - 1 + p {
-                n += 1;
-                len += n;
-            }
             let mut target = 100000000000000 + password_start - 1 + p;
-            let mut i = n;
             while target >= seed.len() {
+                let m = target - seed.len();
+                let i = ((8 * m + 1).isqrt() - 1) / 2 + 1;
+                let len = seed.len() + i * (i + 1) / 2;
+
                 let new_idx = target - (len - i);
                 target = 2 * i - 2 - new_idx;
-
-                len = seed.len();
-                n = 0;
-                while len <= target {
-                    n += 1;
-                    len += n;
-                }
-                i = n;
             }
             ans.push_str(&seed[target].to_string());
         }
