@@ -17,20 +17,20 @@ pub fn digest_map<K: Hash + Ord, V: Hash>(map: &HashMap<K, V>) -> u64 {
 }
 
 pub struct CycleDetector<K, V> {
-    seen: HashMap<K, Vec<usize>>,
-    values: Vec<V>,
-    cycle_start: usize,
-    cycle_length: usize,
+    pub seen: HashMap<K, Vec<usize>>,
+    pub values: Vec<V>,
+    pub cycle_start: usize,
+    pub cycle_length: usize,
     pub cycle_detected: bool,
 }
 
-impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> Default for CycleDetector<K, V> {
+impl<K: Hash + Eq + Clone, V: Default + Clone> Default for CycleDetector<K, V> {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> CycleDetector<K, V> {
+impl<K: Hash + Eq + Clone, V: Default + Clone> CycleDetector<K, V> {
     pub fn push(&mut self, key: K, value: V) {
         self.values.push(value);
 
@@ -67,7 +67,11 @@ impl<K: Hash + Eq + Clone, V: Default + Clone + Copy> CycleDetector<K, V> {
         }
 
         let remainder = (n - 1 - self.cycle_start) % self.cycle_length;
-        return *self.values.get(self.cycle_start + remainder).unwrap();
+        return self
+            .values
+            .get(self.cycle_start + remainder)
+            .unwrap()
+            .clone();
     }
 
     pub fn new() -> CycleDetector<K, V> {
