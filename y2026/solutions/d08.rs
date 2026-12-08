@@ -61,7 +61,7 @@ impl Solve for D08 {
                 let new_idx = target - (len - i);
                 target = 2 * i - 2 - new_idx;
             }
-            ans.push_str(&seed[target].to_string());
+            ans.push(seed[target]);
         }
 
         return Ok(ans);
