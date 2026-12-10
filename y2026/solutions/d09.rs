@@ -81,7 +81,7 @@ impl Solve for D09 {
                         continue;
                     }
                     for (i, bit) in candidate.iter().enumerate() {
-                        if *bit == false {
+                        if !*bit {
                             if must[i] {
                                 continue 'outer;
                             }
@@ -175,7 +175,7 @@ impl Solve for D09 {
                         continue;
                     }
                     for (i, bit) in candidate.iter().enumerate() {
-                        if *bit == false {
+                        if !*bit {
                             if must[i] {
                                 continue 'outer;
                             }

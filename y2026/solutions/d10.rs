@@ -10,12 +10,14 @@ use utils::{
 
 pub struct D10;
 
+type Region = (HashMap<(i32, i32), i32>, Vec<(i32, i32)>, Vec<(i32, i32)>);
+
 #[solution(2026, 10)]
 impl Solve for D10 {
     fn part1(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
-        let mut maps: Vec<(HashMap<(i32, i32), i32>, Vec<(i32, i32)>, Vec<(i32, i32)>)> = vec![];
+        let mut maps: Vec<Region> = vec![];
 
         let mut x;
         let mut y = 0;
@@ -23,7 +25,7 @@ impl Solve for D10 {
         let mut starts: Vec<(i32, i32)> = vec![];
         let mut targets: Vec<(i32, i32)> = vec![];
         for line in input {
-            if line == "" {
+            if line.is_empty() {
                 y = 0;
                 maps.push((map, starts, targets));
                 map = HashMap::new();
@@ -69,7 +71,7 @@ impl Solve for D10 {
     fn part2(_input: String, path: &str) -> Result<String> {
         let input = file_reader::read_lines(path);
 
-        let mut maps: Vec<(HashMap<(i32, i32), i32>, Vec<(i32, i32)>, Vec<(i32, i32)>)> = vec![];
+        let mut maps: Vec<Region> = vec![];
 
         let mut x;
         let mut y = 0;
@@ -77,7 +79,7 @@ impl Solve for D10 {
         let mut starts: Vec<(i32, i32)> = vec![];
         let mut targets: Vec<(i32, i32)> = vec![];
         for line in input {
-            if line == "" {
+            if line.is_empty() {
                 y = 0;
                 maps.push((map, starts, targets));
                 map = HashMap::new();
@@ -126,7 +128,7 @@ impl Solve for D10 {
 }
 
 fn djikstra(map: &mut HashMap<(i32, i32), i32>, start: (i32, i32), target: (i32, i32)) {
-    let mut pq = seed_pq(&map, start, target);
+    let mut pq = seed_pq(map, start, target);
 
     while let Some(((x, y), dist)) = pq.pop() {
         let dist_num = dist.0;
