@@ -13,6 +13,7 @@ path = "lib.rs"
 utils = { path = "../utils" }
 anyhow = "1"
 automod = "1.0"
+priority-queue = "2.4.0"
 
 [features]
 animate = ["utils/animate"]
